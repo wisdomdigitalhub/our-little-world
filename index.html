@@ -49,6 +49,12 @@
     #remoteCallVideo{aspect-ratio:4/3}#localCallVideo{aspect-ratio:4/3}
     @media(max-width:520px){.call-video-grid{grid-template-columns:1fr}.call-video-grid video{max-height:260px}.call-video-grid #localCallVideo{max-height:160px}}
 
+
+    .filter-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,220px);gap:9px;margin:10px 0 12px;align-items:center}
+    .filter-bar .field{min-width:0}.filter-select{background-color:#fff}.list-filter{margin-top:18px}
+    .filter-count{font-size:.76rem;color:var(--muted);margin:0 2px 8px}
+    @media(max-width:520px){.filter-bar{grid-template-columns:1fr}.filter-bar .filter-select{width:100%}}
+
     @media(max-width:800px){.auth-screen{grid-template-columns:1fr}.auth-art{min-height:35vh;height:35vh}.art-copy{bottom:8%;left:7%}.art-copy h1{font-size:2.5rem}.art-copy p{font-size:.85rem;margin-bottom:0}.auth-panel{padding:34px 22px 45px}.app-layout{grid-template-columns:1fr;margin-top:17px}.sidebar{position:static;display:flex;overflow:auto;padding:8px;gap:4px;border-radius:15px}.side-label{display:none}.nav-btn{white-space:nowrap;width:auto;padding:10px 12px;margin:0}.nav-icon{display:none}.welcome{min-height:220px;padding:25px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:1.4rem}}
     @media(max-width:520px){.topbar{height:65px}.brand{font-size:1.05rem}.top-actions{gap:7px}.logout{padding:8px 10px;font-size:.78rem}.app-layout{width:94%}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.photo-grid{grid-template-columns:repeat(2,1fr)}.photo-card{height:145px}.feature-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.chat-panel{height:calc(100dvh - 250px);min-height:430px}.bubble{max-width:88%}.welcome h1{font-size:2.2rem}}
 
@@ -162,7 +168,7 @@
           <div class="section-head"><div><h2 class="serif">Our little chat 💬</h2><p>A private conversation, just between you two.</p></div></div>
           <div class="panel chat-panel">
             <div class="chat-head"><div class="avatar">♡</div><div><strong>Our conversation</strong><div class="tiny muted"><span class="online-dot"></span> Private space for two</div></div></div>
-            <input class="field" id="chatSearch" placeholder="Search your conversation…" aria-label="Search messages">
+            <div class="filter-bar"><input class="field" id="chatSearch" placeholder="Search your conversation…" aria-label="Search messages"><select class="field filter-select" id="chatFilter" aria-label="Filter messages"><option value="all">All messages</option><option value="mine">My messages</option><option value="partner">Partner's messages</option><option value="photos">Photos</option><option value="pinned">Pinned messages</option><option value="text">Text only</option></select></div>
             <div id="chatMessages" class="chat-messages"><div class="muted tiny">Loading your conversation…</div></div>
             <div id="replyingToBar" class="tiny muted hidden">Replying to a message <button type="button" id="cancelReply" class="text-btn">Cancel</button></div>
             <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="2000" placeholder="Write something sweet…" autocomplete="off"><label class="btn btn-soft" for="chatImageInput" title="Attach a photo">📷</label><input id="chatImageInput" type="file" accept="image/*" hidden><button type="submit" id="sendButton">Send ♡</button></form>
@@ -194,6 +200,8 @@
               <div class="saved-item"><strong>♡ You</strong><div id="youPresence" class="tiny muted">Connecting…</div></div>
               <div class="saved-item"><strong>♡ Your person</strong><div id="partnerPresence" class="tiny muted">Waiting…</div></div>
             </div>
+            <label for="gameSearch">Find a game</label>
+            <div class="filter-bar"><input class="field" id="gameSearch" placeholder="Search games…"><select class="field filter-select" id="gameCategoryFilter"><option value="all">All categories</option><option value="romantic">Romantic</option><option value="questions">Questions</option><option value="creative">Creative</option><option value="challenge">Challenges</option><option value="classic">Classic games</option></select></div>
             <label for="multiplayerGameSelect">Choose your game together</label>
             <select class="field" id="multiplayerGameSelect">
               <option value="Truth or Dare">💋 Truth or Dare</option><option value="Would You Rather">💕 Would You Rather</option><option value="Who Is More Likely">🥰 Who Is More Likely?</option><option value="Finish the Sentence">💌 Finish the Sentence</option><option value="Compliment Challenge">🌹 Compliment Challenge</option><option value="Love Questions">💞 Love Questions</option><option value="How Well Do You Know Me?">🧠 How Well Do You Know Me?</option><option value="Never Have I Ever">🙈 Never Have I Ever</option><option value="Emoji Mystery">✨ Emoji Mystery</option><option value="Dream Date Builder">🌙 Dream Date Builder</option><option value="Tic-Tac-Toe">⭕ Multiplayer Tic-Tac-Toe</option><option value="Rapid Fire">⚡ Rapid Fire</option><option value="Memory Lane">📸 Memory Lane</option><option value="Story Builder">📖 Story Builder</option><option value="This or That">🎯 This or That</option><option value="Guess My Answer">🧠 Guess My Answer</option>
@@ -221,13 +229,13 @@
           <div class="panel">
             <form id="letterForm"><label for="letterTitle">A title for your letter</label><input class="field" id="letterTitle" maxlength="80" placeholder="For my favourite person…" required><label for="letterText">Your message</label><textarea class="field" id="letterText" rows="5" maxlength="4000" placeholder="Tell them something from your heart…" required></textarea><button class="btn" style="margin-top:15px" type="submit">Save this letter ♡</button></form>
           </div>
-          <div class="item-list" id="lettersList"></div>
+          <div class="filter-bar list-filter"><input class="field" id="lettersSearch" placeholder="Search love letters…"><select class="field filter-select" id="lettersFilter"><option value="all">All letters</option><option value="mine">Written by me</option><option value="partner">Written by my person</option></select></div><div class="item-list" id="lettersList"></div>
         </section>
 
         <section class="section" id="page-memories">
           <div class="section-head"><div><h2 class="serif">Our memory jar 📸</h2><p>Save the moments you want to remember forever.</p></div></div>
           <div class="panel"><form id="memoryForm"><label for="memoryTitle">Memory title</label><input class="field" id="memoryTitle" maxlength="80" placeholder="The day we couldn't stop laughing…" required><label for="memoryText">What happened?</label><textarea class="field" id="memoryText" rows="4" maxlength="3000" placeholder="Write a little story about this moment…" required></textarea><label for="memoryPhoto">Add a photo (optional)</label><input class="field" id="memoryPhoto" type="file" accept="image/*"><img id="memoryPhotoPreview" class="preview-image" alt="Selected memory preview"><p class="upload-hint">Choose a picture to keep with this memory. Images are uploaded to Cloudinary.</p><div id="memoryUploadStatus" class="upload-status" role="status"></div><button class="btn" id="saveMemoryButton" style="margin-top:15px" type="submit">Add to our memories ♡</button></form></div>
-          <div class="item-list" id="memoriesList"></div>
+          <div class="filter-bar list-filter"><input class="field" id="memoriesSearch" placeholder="Search memories…"><select class="field filter-select" id="memoriesFilter"><option value="all">All memories</option><option value="photos">With photos</option><option value="text">Text only</option><option value="mine">Added by me</option><option value="partner">Added by my person</option></select></div><div class="item-list" id="memoriesList"></div>
           <p class="notice">Your memory notes are shared only inside your two-person Firebase account. Photos are delivered by Cloudinary; anyone with a photo URL may be able to view it, so only upload pictures you are comfortable sharing by link.</p>
         </section>
         <section class="section" id="page-together">
@@ -242,7 +250,7 @@
         </section>
         <section class="section" id="page-calendar">
           <div class="section-head"><div><h2 class="serif">Our calendar 📅</h2><p>Keep special dates, plans and little reminders in one place.</p></div></div>
-          <div class="panel"><form id="eventForm"><label for="eventTitle">What's happening?</label><input class="field" id="eventTitle" maxlength="100" placeholder="Our anniversary…" required><label for="eventDate">Date</label><input class="field" id="eventDate" type="date" required><label for="eventNote">A little note (optional)</label><textarea class="field" id="eventNote" rows="2" maxlength="500" placeholder="Why is this date special?"></textarea><button class="btn" type="submit">Save special date ♡</button></form></div><div id="calendarList" class="item-list"></div>
+          <div class="panel"><form id="eventForm"><label for="eventTitle">What's happening?</label><input class="field" id="eventTitle" maxlength="100" placeholder="Our anniversary…" required><label for="eventDate">Date</label><input class="field" id="eventDate" type="date" required><label for="eventNote">A little note (optional)</label><textarea class="field" id="eventNote" rows="2" maxlength="500" placeholder="Why is this date special?"></textarea><button class="btn" type="submit">Save special date ♡</button></form></div><div class="filter-bar list-filter"><input class="field" id="calendarSearch" placeholder="Search dates and plans…"><select class="field filter-select" id="calendarFilter"><option value="all">All dates</option><option value="upcoming">Upcoming</option><option value="past">Past</option></select></div><div id="calendarList" class="item-list"></div>
         </section>
         <section class="section" id="page-surprises">
           <div class="section-head"><div><h2 class="serif">Little surprises 🎁</h2><p>Leave a note or send a small digital gift to brighten your person's day.</p></div></div>
@@ -391,6 +399,8 @@
     }
 
     let replyTarget = null, chatDocsCache = [];
+    $("chatSearch").addEventListener("input",renderChatMessages);
+    $("chatFilter").addEventListener("change",renderChatMessages);
     function startChat() {
       if (stopChat) stopChat();
       const q = query(collection(db, "rooms", "our-room", "messages"), orderBy("createdAt", "asc"));
@@ -402,8 +412,14 @@
     }
     function renderChatMessages(){
       const box=$("chatMessages"),term=($("chatSearch")?.value||"").trim().toLowerCase();box.innerHTML="";
-      const rows=chatDocsCache.filter(m=>!term||[m.text,m.replyText,m.senderName].join(" ").toLowerCase().includes(term));
-      if(!rows.length){box.innerHTML='<div class="muted tiny" style="text-align:center;margin-top:25px">'+(term?"No messages match your search.":"This is the beginning of your little conversation. Send the first hello. ♡")+'</div>';return;}
+      const filter=$("chatFilter")?.value||"all";
+      const rows=chatDocsCache.filter(m=>{
+        const mine=m.uid===currentUser?.uid;
+        const matchesTerm=!term||[m.text,m.replyText,m.senderName].join(" ").toLowerCase().includes(term);
+        const matchesFilter=filter==="all"||(filter==="mine"&&mine)||(filter==="partner"&&!mine)||(filter==="photos"&&!!m.imageUrl)||(filter==="pinned"&&!!m.isPinned)||(filter==="text"&&!!m.text&&!m.imageUrl);
+        return matchesTerm&&matchesFilter;
+      });
+      if(!rows.length){box.innerHTML='<div class="muted tiny" style="text-align:center;margin-top:25px">'+(term||filter!=="all"?"No messages match these filters.":"This is the beginning of your little conversation. Send the first hello. ♡")+'</div>';return;}
       rows.forEach(m=>{
         const mine=m.uid===currentUser.uid,row=document.createElement("div");row.className="bubble-row"+(mine?" mine":"");
         const bubble=document.createElement("div");bubble.className="bubble";if(m.isPinned){const pin=document.createElement("small");pin.textContent="📌 Pinned";bubble.append(pin);}
@@ -426,17 +442,24 @@
     });
 
     function renderSaved(target, docs, emptyText) {
-      const box = $(target); box.innerHTML = "";
-      if (docs.empty) { box.innerHTML = `<div class="saved-item muted">${emptyText}</div>`; return; }
-      docs.forEach(d => {
-        const data = d.data(), item = document.createElement("article"); item.className = "saved-item";
-        const title = document.createElement("strong"); title.textContent = data.title || "A little note";
-        const body = document.createElement("div"); body.textContent = data.body || "";
-        if (target === "memoriesList" && data.imageUrl) { const image = document.createElement("img"); image.className = "memory-photo"; image.src = data.imageUrl; image.alt = data.title || "A saved memory"; image.loading = "lazy"; item.append(title, body, image); } else { item.append(title, body); }
-        const meta = document.createElement("small");
-        const date = data.createdAt?.toDate ? data.createdAt.toDate() : null;
-        meta.textContent = (data.senderName || "One of you") + (date ? " · " + date.toLocaleString() : "");
-        item.append(meta); box.append(item);
+      const box=$(target);if(!box)return;box.innerHTML="";
+      const isMemory=target==="memoriesList",search=$(isMemory?"memoriesSearch":"lettersSearch")?.value.trim().toLowerCase()||"",filter=$(isMemory?"memoriesFilter":"lettersFilter")?.value||"all";
+      const rows=docs.filter(data=>{
+        const mine=data.uid===currentUser?.uid;
+        const matchesSearch=!search||[data.title,data.body,data.senderName].join(" ").toLowerCase().includes(search);
+        const matchesFilter=filter==="all"||(filter==="mine"&&mine)||(filter==="partner"&&!mine)||(filter==="photos"&&!!data.imageUrl)||(filter==="text"&&!data.imageUrl);
+        return matchesSearch&&matchesFilter;
+      });
+      if(!rows.length){box.innerHTML=`<div class="saved-item muted">${docs.length?"Nothing matches these filters.":emptyText}</div>`;return;}
+      const count=document.createElement("div");count.className="filter-count";count.textContent=`Showing ${rows.length} of ${docs.length}`;box.append(count);
+      rows.forEach(data=>{
+        const item=document.createElement("article");item.className="saved-item";
+        const title=document.createElement("strong");title.textContent=data.title||"A little note";
+        const body=document.createElement("div");body.textContent=data.body||"";
+        item.append(title,body);
+        if(isMemory&&data.imageUrl){const image=document.createElement("img");image.className="memory-photo";image.src=data.imageUrl;image.alt=data.title||"A saved memory";image.loading="lazy";item.append(image);}
+        const meta=document.createElement("small"),date=data.createdAt?.toDate?data.createdAt.toDate():null;
+        meta.textContent=(data.senderName||"One of you")+(date?" · "+date.toLocaleString():"");item.append(meta);box.append(item);
       });
     }
     async function uploadToCloudinary(file, folder) {
@@ -483,11 +506,16 @@
       preview.src = URL.createObjectURL(file); preview.style.display = "block";
     });
 
+    let letterDocsCache=[], memoryDocsCache=[];
     function startSavedLists() {
       if (stopLetters) stopLetters(); if (stopMemories) stopMemories();
-      stopLetters = onSnapshot(query(collection(db,"loveLetters"),orderBy("createdAt","desc")),s=>renderSaved("lettersList",s,"No letters yet. Make the first one a little special. 💌"));
-      stopMemories = onSnapshot(query(collection(db,"memories"),orderBy("createdAt","desc")),s=>renderSaved("memoriesList",s,"Your memory jar is waiting for its first story. 📸"));
+      stopLetters = onSnapshot(query(collection(db,"loveLetters"),orderBy("createdAt","desc")),s=>{letterDocsCache=[];s.forEach(d=>letterDocsCache.push({id:d.id,...d.data()}));renderSaved("lettersList",letterDocsCache,"No letters yet. Make the first one a little special. 💌");});
+      stopMemories = onSnapshot(query(collection(db,"memories"),orderBy("createdAt","desc")),s=>{memoryDocsCache=[];s.forEach(d=>memoryDocsCache.push({id:d.id,...d.data()}));renderSaved("memoriesList",memoryDocsCache,"Your memory jar is waiting for its first story. 📸");});
     }
+    ["lettersSearch","lettersFilter","memoriesSearch","memoriesFilter"].forEach(id=>$(id)?.addEventListener(id.endsWith("Search")?"input":"change",()=>{
+      if(id.startsWith("letters"))renderSaved("lettersList",letterDocsCache,"No letters yet. Make the first one a little special. 💌");
+      else renderSaved("memoriesList",memoryDocsCache,"Your memory jar is waiting for its first story. 📸");
+    }));
     $("letterForm").addEventListener("submit", async e => {
       e.preventDefault(); if (!currentUser) return;
       try {
@@ -516,6 +544,17 @@
     });
 
     const pick = list => list[Math.floor(Math.random() * list.length)];
+
+
+    const gameCategories={
+      "Truth or Dare":"challenge","Would You Rather":"questions","Who Is More Likely":"questions","Finish the Sentence":"creative","Compliment Challenge":"romantic","Love Questions":"romantic","How Well Do You Know Me?":"questions","Never Have I Ever":"challenge","Emoji Mystery":"creative","Dream Date Builder":"romantic","Tic-Tac-Toe":"classic","Rapid Fire":"challenge","Memory Lane":"romantic","Story Builder":"creative","This or That":"questions","Guess My Answer":"questions"
+    };
+    function filterGameOptions(){const term=$("gameSearch").value.trim().toLowerCase(),category=$("gameCategoryFilter").value,select=$("multiplayerGameSelect");let visible=0;
+      [...select.options].forEach(o=>{const cat=gameCategories[o.value]||"all",show=(!term||o.textContent.toLowerCase().includes(term)||o.value.toLowerCase().includes(term))&&(category==="all"||category===cat);o.hidden=!show;if(show)visible++;});
+      const selected=select.selectedOptions[0];if(selected?.hidden){const next=[...select.options].find(o=>!o.hidden);if(next)select.value=next.value;}
+      let note=$("gameFilterCount");if(!note){note=document.createElement("div");note.id="gameFilterCount";note.className="filter-count";select.insertAdjacentElement("afterend",note);}note.textContent=`${visible} game${visible===1?"":"s"} found`;
+    }
+    $("gameSearch").addEventListener("input",filterGameOptions);$("gameCategoryFilter").addEventListener("change",filterGameOptions);filterGameOptions();
 
     // Live presence + transactional two-player game room. Firestore is the source of truth.
     const partnerUid = () => APPROVED_UIDS.find(uid => uid !== currentUser?.uid);
@@ -861,7 +900,14 @@
     function featureCard(d,actions=""){const date=d.createdAt?.toDate?d.createdAt.toDate():null;return `<article class="saved-item"><strong>${safeText(d.title||d.value||d.kind||"A little moment")}</strong>${d.body?`<p>${safeText(d.body)}</p>`:""}${d.note?`<p>${safeText(d.note)}</p>`:""}<small>${safeText(d.senderName||"One of you")}${date?" · "+date.toLocaleString():""}</small>${actions}</article>`;}
     function renderFeatureLists(){
       const groups={bucket:"bucketList",goal:"goalList",mood:"moodList",event:"calendarList",secret:"secretList",gift:"giftList",daily:"dailyAnswers"};
-      Object.entries(groups).forEach(([kind,id])=>{const el=$(id);if(!el)return;const rows=featureCache.filter(x=>x.kind===kind);el.innerHTML=rows.length?rows.map(x=>featureCard(x)).join(''):`<div class="saved-item muted">${kind==="bucket"?"Your shared dreams will appear here.":kind==="goal"?"Your goals will appear here.":kind==="mood"?"No mood check-ins yet.":kind==="event"?"No special dates saved yet.":kind==="secret"?"A surprise note will appear here.":kind==="gift"?"Your digital gifts will appear here.":"No answers shared yet today."}</div>`;});
+      Object.entries(groups).forEach(([kind,id])=>{
+        const el=$(id);if(!el)return;let rows=featureCache.filter(x=>x.kind===kind);
+        if(kind==="event"){
+          const term=$("calendarSearch")?.value.trim().toLowerCase()||"",filter=$("calendarFilter")?.value||"all",today=todayKey();
+          rows=rows.filter(x=>{const day=x.day||"",matchText=!term||[x.title,x.body,x.senderName,day].join(" ").toLowerCase().includes(term);const matchDate=filter==="all"||(filter==="upcoming"&&day>=today)||(filter==="past"&&day<today);return matchText&&matchDate;});
+        }
+        el.innerHTML=rows.length?rows.map(x=>featureCard(x)).join(''):`<div class="saved-item muted">${kind==="bucket"?"Your shared dreams will appear here.":kind==="goal"?"Your goals will appear here.":kind==="mood"?"No mood check-ins yet.":kind==="event"?(featureCache.some(x=>x.kind==="event")?"No dates match these filters.":"No special dates saved yet."):kind==="secret"?"A surprise note will appear here.":kind==="gift"?"Your digital gifts will appear here.":"No answers shared yet today."}</div>`;
+      });
       const today=featureCache.filter(x=>x.kind==="daily"&&x.day===todayKey());
       const daily=$("dailyAnswers");if(daily)daily.innerHTML=today.length?today.map(x=>featureCard(x)).join(""):"<div class=\"saved-item muted\">Be the first to answer today\'s connection question.</div>";
       const achievements=[];if(featureCache.some(x=>x.kind==="daily"))achievements.push("🌷 Daily connection started");if(featureCache.some(x=>x.kind==="bucket"))achievements.push("🗺️ First shared dream added");if(featureCache.some(x=>x.kind==="goal"))achievements.push("🎯 First together goal set");if(featureCache.some(x=>x.kind==="memory"))achievements.push("📸 Memories are growing");if(featureCache.some(x=>x.kind==="gift"))achievements.push("🎁 First virtual gift sent");
@@ -869,6 +915,7 @@
       const presence=$("homePresenceText");if(presence)presence.textContent=isOnline(partnerUid())?"Your person is online now 💗":"Your person will appear here when they open the app.";
     }
     async function saveFeature(kind,data){if(!currentUser)return;await addDoc(featureCol(),{...data,kind,uid:currentUser.uid,senderName:currentUser.email||"Our person",createdAt:serverTimestamp()});}
+    $("calendarSearch").addEventListener("input",renderFeatureLists);$("calendarFilter").addEventListener("change",renderFeatureLists);
     function startFeatures(){if(stopFeatures)stopFeatures();stopFeatures=onSnapshot(query(featureCol(),orderBy("createdAt","desc")),snap=>{featureCache=[];snap.forEach(d=>featureCache.push({id:d.id,...d.data()}));renderFeatureLists();},e=>console.warn("Shared features:",e));}
     function bindFeatureForm(id,kind,read,reset=true){const form=$(id);if(!form)return;form.addEventListener("submit",async e=>{e.preventDefault();const button=form.querySelector("button[type=submit]");if(button){button.disabled=true;button.dataset.old=button.textContent;button.textContent="Saving…";}try{await saveFeature(kind,read());if(reset)form.reset();}catch(err){alert("Couldn't save this yet: "+err.message);}finally{if(button){button.disabled=false;button.textContent=button.dataset.old||"Save";}}});}
     bindFeatureForm("bucketForm","bucket",()=>({title:$("bucketText").value.trim()}));
@@ -897,5 +944,6 @@
       showMessage("Your page is ready for Firebase. Add your Firebase web configuration in the script before testing login.", "ok");
     }
   </script>
+<script>document.documentElement.classList.add("olw-enhanced");</script>
 </body>
 </html>
