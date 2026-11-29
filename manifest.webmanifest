@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Our Little World",
+  "short_name": "Our World",
+  "description": "A private, romantic digital world made for two.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf4",
+  "theme_color": "#fff3f5",
+  "orientation": "portrait",
+  "categories": [
+    "social",
+    "lifestyle"
+  ]
+}

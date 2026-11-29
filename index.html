@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#fff3f5">
+  <meta name="description" content="A private, romantic digital world made for two.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
   <title>Our Little World 💗</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,7 +120,7 @@
   <div id="appScreen" class="hidden">
     <header class="topbar">
       <div class="brand"><span class="brand-icon">💗</span><span>Our Little World</span></div>
-      <div class="top-actions"><span class="tiny muted" id="welcomeUser">Together, always</span><button class="profile-photo-btn" id="profilePhotoButton" type="button" title="Change our profile photo"><img class="avatar" id="userAvatar" alt="Your profile photo" src="" style="object-fit:cover"></button><input id="profilePhotoInput" type="file" accept="image/*" hidden><button class="logout" id="logoutButton">Log out</button></div>
+      <div class="top-actions"><button class="logout" id="olwInstallButton" type="button" hidden>Install app</button><button class="logout" id="olwNotifyButton" type="button">Enable alerts</button><span class="tiny muted" id="welcomeUser">Together, always</span><button class="profile-photo-btn" id="profilePhotoButton" type="button" title="Change our profile photo"><img class="avatar" id="userAvatar" alt="Your profile photo" src="" style="object-fit:cover"></button><input id="profilePhotoInput" type="file" accept="image/*" hidden><button class="logout" id="logoutButton">Log out</button></div>
     </header>
     <div class="app-layout">
       <aside class="sidebar">
@@ -391,6 +395,11 @@
       startChat(); startSavedLists(); startPresence(); startMultiplayerRoom(); startProfile(); startFeatures(); listenForIncomingCalls(); showWelcomeGuide();
     }
     function leaveApp() {
+      if (currentUser && db) {
+        setDoc(doc(db, "couplePresence", currentUser.uid), {
+          uid: currentUser.uid, email: currentUser.email || "Our person", lastSeen: 0
+        }, { merge: true }).catch(() => {});
+      }
       currentUser = null; appScreen.classList.add("hidden"); authScreen.classList.remove("hidden");
       if (stopIncomingCallListener) { stopIncomingCallListener(); stopIncomingCallListener=null; } stopCallResources(); if (stopChat) stopChat(); if (stopLetters) stopLetters(); if (stopMemories) stopMemories(); if (stopFeatures) stopFeatures(); if (stopPresence) stopPresence(); if (stopRoom) stopRoom(); if (stopProfile) stopProfile();
       if (presenceTimer) clearInterval(presenceTimer); presenceTimer = null;
@@ -404,8 +413,30 @@
     function startChat() {
       if (stopChat) stopChat();
       const q = query(collection(db, "rooms", "our-room", "messages"), orderBy("createdAt", "asc"));
+      let firstChatSnapshot = true;
+      const notifiedMessageIds = new Set();
       stopChat = onSnapshot(q, snap => {
         chatDocsCache=[];snap.forEach(d=>chatDocsCache.push({id:d.id,...d.data()}));renderChatMessages();
+        // Notify only for genuinely new incoming messages after the initial history load.
+        snap.docChanges().forEach(change => {
+          if (change.type !== "added" || firstChatSnapshot) return;
+          const m = change.doc.data();
+          if (m.uid !== currentUser.uid && !notifiedMessageIds.has(change.doc.id)) {
+            notifiedMessageIds.add(change.doc.id);
+            if (document.hidden && "Notification" in window && Notification.permission === "granted") {
+              const body = m.text || (m.imageUrl ? "Sent you a photo 💗" : "Sent you a message 💗");
+              if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.ready.then(reg => reg.showNotification("A message from your person 💗", {
+                  body, tag: "olw-message-" + change.doc.id, icon: "./icons/icon-192.png",
+                  data: { url: "./" }
+                })).catch(() => {});
+              } else {
+                try { new Notification("A message from your person 💗", { body }); } catch (_) {}
+              }
+            }
+          }
+        });
+        firstChatSnapshot = false;
         // Mark incoming messages as seen by this approved account.
         snap.forEach(d=>{const m=d.data();if(m.uid!==currentUser.uid&&!(m.readBy||{})[currentUser.uid])updateDoc(doc(db,"rooms","our-room","messages",d.id),{["readBy."+currentUser.uid]:true}).catch(()=>{});});
       }, err => { $("chatMessages").textContent = "Couldn't load messages: " + err.message; });
@@ -893,7 +924,7 @@
     // Shared relationship features: every entry is synchronized through Firestore.
     const featureCol = () => collection(db,"coupleFeatures");
     let stopFeatures = null, featureCache = [];
-    const todayKey = () => new Date().toISOString().slice(0,10);
+    const todayKey = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
     const dailyPrompts = ["What is one small thing that made you smile today?","What is something you appreciate about your person?","Describe one memory that always makes you smile.","What is one kind thing you can do for each other this week?","What is one new thing you'd love to learn together?","What makes you feel most supported?","Choose one little adventure you'd like to plan together."];
     function dailyPrompt(){const d=new Date();return dailyPrompts[Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000))%dailyPrompts.length];}
     function safeText(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -928,6 +959,57 @@
     const dp=dailyPrompt();if($("dailyConnectionPrompt"))$("dailyConnectionPrompt").textContent=dp;if($("dailyPromptLarge"))$("dailyPromptLarge").textContent=dp;
     // First-visit guide is dismissible and never blocks access to the app.
     function showWelcomeGuide(){if(localStorage.getItem("olw-guide-seen"))return;const n=document.createElement("div");n.id="welcomeGuideOverlay";n.style="position:fixed;inset:0;background:#38202d99;z-index:9999;display:grid;place-items:center;padding:18px";n.innerHTML=`<div style="max-width:440px;background:#fffaf7;border-radius:24px;padding:24px;box-shadow:0 20px 70px #24101d55"><div style="font-size:2rem">💗🌷</div><h2 class="serif">Welcome to Our Little World</h2><p>This is your private space for two. Start with a message, play a game together, save a memory or add a shared dream.</p><p class="tiny muted">Both of you can use the same account features from your own approved logins. Your changes sync when connected.</p><button id="closeWelcomeGuide" class="btn">Let's explore ♡</button></div>`;document.body.append(n);$("closeWelcomeGuide").onclick=()=>{localStorage.setItem("olw-guide-seen","1");n.remove();};}
+
+
+    // PWA installation and in-app notification helpers.
+    let deferredInstallPrompt = null;
+    const installButton = $("olwInstallButton");
+    const notifyButton = $("olwNotifyButton");
+
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      if (installButton) installButton.hidden = false;
+    });
+    installButton?.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installButton.hidden = true;
+    });
+    window.addEventListener("appinstalled", () => {
+      if (installButton) installButton.hidden = true;
+    });
+
+    notifyButton?.addEventListener("click", async () => {
+      if (!("Notification" in window)) {
+        alert("This browser does not support notifications. You can still see messages inside Our Little World.");
+        return;
+      }
+      try {
+        const permission = await Notification.requestPermission();
+        notifyButton.textContent = permission === "granted" ? "Alerts enabled ✓" : "Alerts not enabled";
+        if (permission === "granted" && "serviceWorker" in navigator) {
+          const registration = await navigator.serviceWorker.ready;
+          registration.showNotification("Our Little World 💗", {
+            body: "Notifications are ready on this device.",
+            tag: "olw-notification-ready"
+          }).catch(() => {});
+        }
+      } catch (error) {
+        console.warn("Notification permission:", error);
+        alert("Notification permission could not be requested on this browser.");
+      }
+    });
+
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(error =>
+          console.warn("Our Little World offline support could not start:", error)
+        );
+      });
+    }
 
     if (configReady) {
       try {
