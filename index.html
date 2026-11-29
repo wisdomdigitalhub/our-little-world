@@ -43,6 +43,12 @@
     .game-board{display:grid;grid-template-columns:repeat(3, minmax(65px,90px));gap:9px;margin:18px 0}.game-cell{height:82px;border:1px solid var(--line);border-radius:16px;background:#fff4f6;font-size:2rem;color:var(--pink-dark);font-family:"Playfair Display",serif}
     .game-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 28px rgba(160,91,113,.06)}.game-card h3{font:600 1.25rem "Playfair Display",serif;margin:0 0 8px}.game-card p{color:var(--muted);line-height:1.65;min-height:54px}.game-actions{display:flex;gap:8px;flex-wrap:wrap}.game-actions .btn{padding:10px 14px;font-size:.86rem}.btn-soft{background:#fff0f4;color:var(--pink-dark);box-shadow:none;border:1px solid var(--line)}.prompt-box{background:#fff5f7;border:1px dashed #edbdcb;border-radius:15px;padding:15px;color:#76505e;font-weight:600;line-height:1.6;margin:12px 0;min-height:74px}
     .game-play{margin-top:18px;background:linear-gradient(135deg,#fff 0%,#fff1f5 100%);border:1px solid #f0d5df;border-radius:22px;padding:20px;box-shadow:var(--shadow)}.live-scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.live-score{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px}.live-score strong{display:block;color:var(--pink-dark);font:600 1.5rem "Playfair Display",serif}.reaction-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.reaction-row button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px}.reaction-row button:active{transform:scale(.96)}.live-ttt-board{display:grid;grid-template-columns:repeat(3,minmax(70px,100px));gap:9px;justify-content:center;margin:18px auto}.live-ttt-cell{height:86px;border:1px solid #edc5d1;border-radius:17px;background:#fff;font-size:2rem;color:var(--pink-dark);font-family:"Playfair Display",serif;box-shadow:0 4px 12px #9b607010}.live-ttt-cell:disabled{opacity:1;cursor:default}.live-ttt-cell:empty{background:#fff7f9}.online-pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#63bd82;box-shadow:0 0 0 5px #63bd8220;margin-right:6px}.game-play-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.game-play textarea{width:100%;min-height:105px;resize:vertical;border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff;color:var(--ink);outline:none;margin:12px 0}.game-play textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f9e2e9}.game-feed{display:grid;gap:10px;margin-top:16px;max-height:440px;overflow:auto}.game-answer{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 15px}.game-answer.mine{background:#fff0f4}.game-answer strong{font-size:.82rem;color:var(--pink-dark)}.game-answer p{margin:7px 0;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.game-answer small{color:var(--muted);font-size:.72rem}.quick-replies{display:flex;gap:8px;flex-wrap:wrap}.quick-replies button{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 12px}.footer{text-align:center;color:#b39ba4;font-size:.78rem;padding:24px}
+
+    .call-video-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    .call-video-grid video{width:100%;min-height:150px;max-height:340px;object-fit:cover;background:#392633;border-radius:16px}
+    #remoteCallVideo{aspect-ratio:4/3}#localCallVideo{aspect-ratio:4/3}
+    @media(max-width:520px){.call-video-grid{grid-template-columns:1fr}.call-video-grid video{max-height:260px}.call-video-grid #localCallVideo{max-height:160px}}
+
     @media(max-width:800px){.auth-screen{grid-template-columns:1fr}.auth-art{min-height:35vh;height:35vh}.art-copy{bottom:8%;left:7%}.art-copy h1{font-size:2.5rem}.art-copy p{font-size:.85rem;margin-bottom:0}.auth-panel{padding:34px 22px 45px}.app-layout{grid-template-columns:1fr;margin-top:17px}.sidebar{position:static;display:flex;overflow:auto;padding:8px;gap:4px;border-radius:15px}.side-label{display:none}.nav-btn{white-space:nowrap;width:auto;padding:10px 12px;margin:0}.nav-icon{display:none}.welcome{min-height:220px;padding:25px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:1.4rem}}
     @media(max-width:520px){.topbar{height:65px}.brand{font-size:1.05rem}.top-actions{gap:7px}.logout{padding:8px 10px;font-size:.78rem}.app-layout{width:94%}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.photo-grid{grid-template-columns:repeat(2,1fr)}.photo-card{height:145px}.feature-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.chat-panel{height:calc(100dvh - 250px);min-height:430px}.bubble{max-width:88%}.welcome h1{font-size:2.2rem}}
 
@@ -111,6 +117,7 @@
         <div class="side-label">Our space</div>
         <button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span>Home</button>
         <button class="nav-btn" data-page="chat"><span class="nav-icon">♡</span>Our chat</button>
+        <button class="nav-btn" data-page="calls"><span class="nav-icon">☎</span>Calls</button>
         <button class="nav-btn" data-page="games"><span class="nav-icon">✧</span>Games</button>
         <button class="nav-btn" data-page="letters"><span class="nav-icon">✉</span>Love letters</button>
         <button class="nav-btn" data-page="memories"><span class="nav-icon">▧</span>Memories</button>
@@ -160,6 +167,22 @@
             <div id="replyingToBar" class="tiny muted hidden">Replying to a message <button type="button" id="cancelReply" class="text-btn">Cancel</button></div>
             <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="2000" placeholder="Write something sweet…" autocomplete="off"><label class="btn btn-soft" for="chatImageInput" title="Attach a photo">📷</label><input id="chatImageInput" type="file" accept="image/*" hidden><button type="submit" id="sendButton">Send ♡</button></form>
             <div id="chatImageStatus" class="tiny muted" role="status"></div>
+          </div>
+        </section>
+
+        <section class="section" id="page-calls">
+          <div class="section-head"><div><h2 class="serif">Hear and see you 💗</h2><p>Private voice and video calls between the two of you.</p></div></div>
+          <div class="game-play">
+            <div class="game-play-head"><div><div class="tiny muted">OUR PRIVATE CALL SPACE</div><h3 class="serif" style="margin:5px 0">Call your person</h3></div><span class="tiny muted" id="callConnectionStatus">Ready when you are</span></div>
+            <p class="tiny muted">Keep this page open during a call. Allow microphone and camera access when your browser asks.</p>
+            <div class="game-actions"><button class="btn" id="startVoiceCall" type="button">☎ Voice call</button><button class="btn btn-soft" id="startVideoCall" type="button">▣ Video call</button></div>
+            <div id="incomingCallBox" class="saved-item hidden" style="margin-top:16px"><strong id="incomingCallTitle">Incoming call</strong><p id="incomingCallText" class="tiny muted">Your person is calling.</p><div class="game-actions"><button class="btn" id="acceptCallButton" type="button">Accept ♡</button><button class="btn btn-soft" id="rejectCallButton" type="button">Decline</button></div></div>
+            <div id="activeCallPanel" class="hidden" style="margin-top:16px">
+              <div class="saved-item"><strong id="activeCallTitle">Connecting…</strong><p class="tiny muted" id="callTimer">00:00</p></div>
+              <div class="call-video-grid"><video id="remoteCallVideo" autoplay playsinline></video><video id="localCallVideo" autoplay muted playsinline></video></div>
+              <div class="game-actions" style="margin-top:12px"><button class="btn btn-soft" id="toggleMuteButton" type="button">Mute microphone</button><button class="btn btn-soft" id="toggleCameraButton" type="button">Turn camera off</button><button class="btn" id="endCallButton" type="button">End call</button></div>
+            </div>
+            <div class="saved-item tiny muted" style="margin-top:16px">Calls use your phones' internet connection. Free STUN servers are used; some mobile or Wi-Fi networks may need a TURN relay for reliable connections.</div>
           </div>
         </section>
 
@@ -286,7 +309,7 @@
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, doc, setDoc, updateDoc, getDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, query, where, orderBy, onSnapshot, serverTimestamp, doc, setDoc, updateDoc, getDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // IMPORTANT: Replace every placeholder below with the values from Firebase
     // Project settings > General > Your apps > SDK setup and configuration.
@@ -357,11 +380,11 @@
       authScreen.classList.add("hidden"); appScreen.classList.remove("hidden");
       $("welcomeUser").textContent = user.email || "Our little world";
       $("userAvatar").textContent = (user.email || "♡").charAt(0).toUpperCase();
-      startChat(); startSavedLists(); startPresence(); startMultiplayerRoom(); startProfile(); startFeatures(); showWelcomeGuide();
+      startChat(); startSavedLists(); startPresence(); startMultiplayerRoom(); startProfile(); startFeatures(); listenForIncomingCalls(); showWelcomeGuide();
     }
     function leaveApp() {
       currentUser = null; appScreen.classList.add("hidden"); authScreen.classList.remove("hidden");
-      if (stopChat) stopChat(); if (stopLetters) stopLetters(); if (stopMemories) stopMemories(); if (stopFeatures) stopFeatures(); if (stopPresence) stopPresence(); if (stopRoom) stopRoom(); if (stopProfile) stopProfile();
+      if (stopIncomingCallListener) { stopIncomingCallListener(); stopIncomingCallListener=null; } stopCallResources(); if (stopChat) stopChat(); if (stopLetters) stopLetters(); if (stopMemories) stopMemories(); if (stopFeatures) stopFeatures(); if (stopPresence) stopPresence(); if (stopRoom) stopRoom(); if (stopProfile) stopProfile();
       if (presenceTimer) clearInterval(presenceTimer); presenceTimer = null;
       if (presenceRefreshTimer) clearInterval(presenceRefreshTimer); presenceRefreshTimer = null; presenceCache = {};
       $("password").value = "";
@@ -691,6 +714,142 @@
       try{await updateDoc(roomRef(),{status:"closed",endedBy:currentUser.uid,updatedAt:serverTimestamp()});}
       catch(e){showGameError("End game",e);}
     });
+
+    // WebRTC voice/video calling. Firestore carries signalling only; media is peer-to-peer.
+    let activeCallId=null, activeCallType=null, peerConnection=null, localCallStream=null;
+    let stopIncomingCallListener=null, stopCurrentCallListener=null, stopRemoteCandidates=null;
+    let callTimer=null, callStartedAt=0, microphoneMuted=false, cameraDisabled=false, pendingIceCandidates=[];
+    const rtcConfiguration={iceServers:[
+      {urls:"stun:stun.l.google.com:19302"},
+      {urls:"stun:stun1.l.google.com:19302"}
+    ]};
+    const callDocRef=id=>doc(db,"coupleCalls",id);
+    const callCandidatesRef=(id,side)=>collection(db,"coupleCalls",id,side+"Candidates");
+    function setCallStatus(message){if($("callConnectionStatus"))$("callConnectionStatus").textContent=message;}
+    function showIncomingCall(call){
+      $("incomingCallBox").classList.remove("hidden");
+      $("incomingCallTitle").textContent=call.type==="video"?"Incoming video call 📹":"Incoming voice call ☎";
+      $("incomingCallText").textContent="Your person is calling. Answer when you're ready.";
+      $("acceptCallButton").disabled=false;$("rejectCallButton").disabled=false;
+      pendingIncomingCallId=call.id;
+    }
+    let pendingIncomingCallId=null;
+    function listenForIncomingCalls(){
+      if(stopIncomingCallListener)stopIncomingCallListener();
+      const q=query(collection(db,"coupleCalls"),where("receiverUid","==",currentUser.uid));
+      stopIncomingCallListener=onSnapshot(q,snap=>{
+        const ringing=snap.docs.map(d=>({id:d.id,...d.data()})).filter(c=>c.status==="ringing"&&!!c.callerUid);
+        const incoming=ringing.find(c=>c.callerUid===partnerUid());
+        if(incoming&&!activeCallId)showIncomingCall(incoming);
+        else if(!incoming){$("incomingCallBox").classList.add("hidden");pendingIncomingCallId=null;}
+      },e=>{console.warn("Incoming calls:",e);setCallStatus("Unable to check incoming calls: "+e.message);});
+    }
+    function stopCallResources(){
+      if(stopCurrentCallListener){stopCurrentCallListener();stopCurrentCallListener=null;}
+      if(stopRemoteCandidates){stopRemoteCandidates();stopRemoteCandidates=null;}
+      if(peerConnection){peerConnection.onicecandidate=null;peerConnection.ontrack=null;peerConnection.close();peerConnection=null;}
+      if(localCallStream){localCallStream.getTracks().forEach(t=>t.stop());localCallStream=null;}
+      $("localCallVideo").srcObject=null;$("remoteCallVideo").srcObject=null;
+      $("activeCallPanel").classList.add("hidden");$("incomingCallBox").classList.add("hidden");
+      if(callTimer){clearInterval(callTimer);callTimer=null;}
+      activeCallId=null;activeCallType=null;pendingIncomingCallId=null;microphoneMuted=false;cameraDisabled=false;pendingIceCandidates=[];
+      $("toggleMuteButton").textContent="Mute microphone";$("toggleCameraButton").textContent="Turn camera off";
+      setCallStatus("Ready when you are");
+    }
+    async function prepareCallMedia(type){
+      if(!navigator.mediaDevices?.getUserMedia)throw new Error("Camera and microphone access requires HTTPS and a supported browser. Open the GitHub Pages website in Chrome or Safari.");
+      return await navigator.mediaDevices.getUserMedia({audio:true,video:type==="video"?{facingMode:"user"}:false});
+    }
+    function attachPeerHandlers(callId,side){
+      peerConnection=new RTCPeerConnection(rtcConfiguration);
+      localCallStream.getTracks().forEach(track=>peerConnection.addTrack(track,localCallStream));
+      $("localCallVideo").srcObject=localCallStream;
+      peerConnection.ontrack=event=>{
+        const stream=event.streams?.[0];if(stream){$("remoteCallVideo").srcObject=stream;$("remoteCallVideo").play().catch(()=>{});}
+      };
+      peerConnection.onconnectionstatechange=()=>{
+        const state=peerConnection?.connectionState;
+        if(state==="connected")setCallStatus("Connected — enjoy your call 💗");
+        else if(state==="disconnected")setCallStatus("Connection interrupted. Trying to reconnect…");
+        else if(state==="failed")setCallStatus("Connection failed. This network may need a TURN relay.");
+      };
+      peerConnection.onicecandidate=async event=>{
+        if(!event.candidate||!activeCallId)return;
+        try{await addDoc(callCandidatesRef(callId,side),event.candidate.toJSON());}
+        catch(e){console.warn("Could not send ICE candidate:",e);}
+      };
+      $("activeCallPanel").classList.remove("hidden");
+      $("activeCallTitle").textContent=activeCallType==="video"?"Video call with your person 💗":"Voice call with your person 💗";
+      callStartedAt=Date.now();
+      callTimer=setInterval(()=>{const sec=Math.floor((Date.now()-callStartedAt)/1000);$("callTimer").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");},1000);
+    }
+    function listenForCallChanges(callId,localRole){
+      if(stopCurrentCallListener)stopCurrentCallListener();
+      stopCurrentCallListener=onSnapshot(callDocRef(callId),async snap=>{
+        if(!snap.exists()){stopCallResources();return;}
+        const data=snap.data();
+        if(data.status==="rejected"){setCallStatus("Your person declined the call.");stopCallResources();return;}
+        if(data.status==="ended"){setCallStatus("Call ended.");stopCallResources();return;}
+        if(localRole==="caller"&&data.answer&&!peerConnection.currentRemoteDescription){
+          try{await peerConnection.setRemoteDescription(new RTCSessionDescription(data.answer));for(const c of pendingIceCandidates.splice(0))await peerConnection.addIceCandidate(c);setCallStatus("Connecting media…");}
+          catch(e){console.error("Set answer:",e);setCallStatus("Connection setup failed: "+e.message);}
+        }
+        if(data.status==="connected")setCallStatus("Connected — enjoy your call 💗");
+      },e=>{console.error("Call listener:",e);setCallStatus("Call connection error: "+e.message);});
+      const remoteSide=localRole==="caller"?"answer":"offer";
+      stopRemoteCandidates=onSnapshot(callCandidatesRef(callId,remoteSide),snap=>{
+        snap.docChanges().forEach(async change=>{
+          if(change.type!=="added"||!peerConnection)return;
+          try{const candidate=new RTCIceCandidate(change.doc.data());if(peerConnection.remoteDescription)await peerConnection.addIceCandidate(candidate);else pendingIceCandidates.push(candidate);}
+          catch(e){console.warn("ICE candidate:",e);}
+        });
+      },e=>console.warn("Remote ICE listener:",e));
+    }
+    async function startCall(type){
+      if(!currentUser||activeCallId)return;
+      if(!isOnline(partnerUid())){alert("Your person needs to open Our Little World first so they can receive your call. 💗");return;}
+      try{
+        setCallStatus("Requesting microphone"+(type==="video"?" and camera":"")+" permission…");
+        localCallStream=await prepareCallMedia(type);activeCallType=type;
+        const call=await addDoc(collection(db,"coupleCalls"),{callerUid:currentUser.uid,receiverUid:partnerUid(),type,status:"ringing",createdAt:serverTimestamp()});
+        activeCallId=call.id;attachPeerHandlers(call.id,"offer");
+        const offer=await peerConnection.createOffer();await peerConnection.setLocalDescription(offer);
+        await updateDoc(callDocRef(call.id),{offer:{type:offer.type,sdp:offer.sdp}});
+        listenForCallChanges(call.id,"caller");setCallStatus("Calling your person…");
+      }catch(e){console.error("Start call:",e);alert("Couldn't start the call: "+e.message);stopCallResources();}
+    }
+    async function acceptIncomingCall(){
+      const id=pendingIncomingCallId;if(!id||activeCallId)return;
+      try{
+        $("acceptCallButton").disabled=true;const snap=await getDoc(callDocRef(id));
+        if(!snap.exists()||snap.data().status!=="ringing")throw new Error("This call is no longer available.");
+        const data=snap.data();activeCallId=id;activeCallType=data.type||"voice";
+        localCallStream=await prepareCallMedia(activeCallType);attachPeerHandlers(id,"answer");
+        await peerConnection.setRemoteDescription(new RTCSessionDescription(data.offer));
+        for(const c of pendingIceCandidates.splice(0))await peerConnection.addIceCandidate(c);
+        const answer=await peerConnection.createAnswer();await peerConnection.setLocalDescription(answer);
+        await updateDoc(callDocRef(id),{answer:{type:answer.type,sdp:answer.sdp},status:"connecting",acceptedAt:serverTimestamp()});
+        listenForCallChanges(id,"answer");setCallStatus("Connecting to your person…");
+      }catch(e){console.error("Accept call:",e);alert("Couldn't answer the call: "+e.message);stopCallResources();}
+    }
+    async function rejectIncomingCall(){
+      const id=pendingIncomingCallId;if(!id)return;
+      try{await updateDoc(callDocRef(id),{status:"rejected",endedAt:serverTimestamp()});}
+      catch(e){console.warn("Decline call:",e);}
+      $("incomingCallBox").classList.add("hidden");pendingIncomingCallId=null;
+    }
+    async function endCurrentCall(){
+      const id=activeCallId;
+      if(id){try{await updateDoc(callDocRef(id),{status:"ended",endedAt:serverTimestamp(),endedBy:currentUser.uid});}catch(e){console.warn("End call:",e);}}
+      stopCallResources();
+    }
+    $("startVoiceCall").addEventListener("click",()=>startCall("voice"));
+    $("startVideoCall").addEventListener("click",()=>startCall("video"));
+    $("acceptCallButton").addEventListener("click",acceptIncomingCall);
+    $("rejectCallButton").addEventListener("click",rejectIncomingCall);
+    $("endCallButton").addEventListener("click",endCurrentCall);
+    $("toggleMuteButton").addEventListener("click",()=>{if(!localCallStream)return;microphoneMuted=!microphoneMuted;localCallStream.getAudioTracks().forEach(t=>t.enabled=!microphoneMuted);$("toggleMuteButton").textContent=microphoneMuted?"Unmute microphone":"Mute microphone";});
+    $("toggleCameraButton").addEventListener("click",()=>{if(!localCallStream)return;cameraDisabled=!cameraDisabled;localCallStream.getVideoTracks().forEach(t=>t.enabled=!cameraDisabled);$("toggleCameraButton").textContent=cameraDisabled?"Turn camera on":"Turn camera off";});
 
     // Shared relationship features: every entry is synchronized through Firestore.
     const featureCol = () => collection(db,"coupleFeatures");
