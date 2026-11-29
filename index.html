@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff3f5">
+  <title>Our Little World 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--pink:#e98ca6;--pink-dark:#c85f80;--rose:#f8dce4;--cream:#fffaf4;--paper:#fff;--ink:#49333b;--muted:#987e87;--line:#f1dfe4;--shadow:0 18px 55px rgba(160,91,113,.12)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}
+    .hidden{display:none!important}.serif{font-family:"Playfair Display",serif}.muted{color:var(--muted)}.tiny{font-size:.8rem}.container{width:min(1160px,92%);margin:auto}
+    .auth-screen{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:var(--cream)}
+    .auth-art{position:relative;min-height:100vh;overflow:hidden;background:#f5cbd6}
+    .auth-art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;filter:saturate(.82)}
+    .auth-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(70,35,48,.03),rgba(70,35,48,.6))}
+    .art-copy{position:absolute;z-index:1;left:9%;right:9%;bottom:9%;color:white}.art-copy h1{font:600 clamp(2.5rem,5vw,5rem)/1.04 "Playfair Display",serif;margin:0 0 14px}.art-copy p{font-size:1rem;max-width:430px;line-height:1.7}
+    .auth-panel{display:grid;place-items:center;padding:38px 24px}.auth-card{width:min(430px,100%)}.brand-mark{width:54px;height:54px;border-radius:19px;background:#f9dce5;display:grid;place-items:center;font-size:1.7rem;margin-bottom:24px}
+    h2{font:600 2.25rem "Playfair Display",serif;margin:0 0 9px}.auth-card>p{color:var(--muted);line-height:1.65;margin:0 0 28px}
+    label{display:block;font-size:.85rem;font-weight:700;margin:17px 0 8px}.field{width:100%;padding:15px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);outline:none}.field:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f9e2e9}
+    .password-wrap{position:relative}.password-wrap .field{padding-right:58px}.show-pass{position:absolute;right:10px;top:8px;border:0;background:transparent;color:var(--muted);padding:8px}
+    .btn{border:0;border-radius:14px;padding:14px 20px;background:var(--pink-dark);color:white;font-weight:700;box-shadow:0 8px 20px #d77e9838;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}.btn:disabled{opacity:.55;cursor:wait;transform:none}
+    .btn-full{width:100%;margin-top:22px}.text-btn{border:0;background:none;color:var(--pink-dark);font-weight:700;padding:10px 0}.notice{font-size:.82rem;line-height:1.6;color:var(--muted);margin-top:22px}
+    .message{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:.88rem;display:none}.message.show{display:block}.message.error{background:#fff0f1;color:#a23f59}.message.ok{background:#edf8f0;color:#35764b}
+    /* Main app */
+    .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 max(4%,calc((100% - 1160px)/2));background:#ffffffdc;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+    .brand{display:flex;align-items:center;gap:11px;font:600 1.2rem "Playfair Display",serif}.brand-icon{width:39px;height:39px;border-radius:14px;background:#f9dce5;display:grid;place-items:center}
+    .top-actions{display:flex;align-items:center;gap:12px}.avatar{width:38px;height:38px;border-radius:50%;background:#f5d5df;display:grid;place-items:center;color:#a84f6c;font-weight:700}.logout{border:1px solid var(--line);background:white;color:var(--pink-dark);border-radius:11px;padding:9px 13px;font-weight:700}
+    .app-layout{display:grid;grid-template-columns:235px 1fr;gap:28px;width:min(1160px,92%);margin:28px auto 70px}.sidebar{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;height:max-content;position:sticky;top:98px;box-shadow:var(--shadow)}
+    .side-label{text-transform:uppercase;letter-spacing:1.4px;font-size:.67rem;color:#b79ca5;font-weight:700;margin:12px 10px}.nav-btn{width:100%;border:0;background:transparent;color:#826b74;text-align:left;padding:12px;border-radius:12px;margin:3px 0;font-weight:600;display:flex;gap:12px;align-items:center}.nav-btn.active,.nav-btn:hover{background:#fff0f4;color:var(--pink-dark)}.nav-icon{width:22px;text-align:center;font-size:1.05rem}
+    .content{min-width:0}.welcome{border-radius:25px;overflow:hidden;position:relative;min-height:245px;background:#eab3c2;color:white;padding:34px;display:flex;align-items:center;box-shadow:var(--shadow)}
+    .welcome img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.75)}.welcome:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(74,37,52,.67),rgba(74,37,52,.08))}
+    .welcome-copy{position:relative;z-index:1;max-width:520px}.welcome h1{font:600 clamp(2rem,4vw,3.2rem)/1.1 "Playfair Display",serif;margin:0 0 12px}.welcome p{line-height:1.65;margin:0;color:#fff8fa}
+    .section{display:none;animation:fade .25s ease}.section.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 17px}.section-head h2{font-size:1.8rem}.section-head p{color:var(--muted);margin:5px 0 0;font-size:.9rem}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:17px}.stat,.panel,.feature-card{background:white;border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 8px 28px rgba(160,91,113,.06)}.stat small{color:var(--muted)}.stat strong{display:block;font:600 1.8rem "Playfair Display",serif;margin-top:7px;color:var(--pink-dark)}
+    .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.photo-card{height:175px;border-radius:18px;overflow:hidden;position:relative}.photo-card img{width:100%;height:100%;object-fit:cover;transition:.4s}.photo-card:hover img{transform:scale(1.06)}.photo-card span{position:absolute;bottom:0;left:0;right:0;padding:22px 12px 11px;color:white;font-weight:700;background:linear-gradient(transparent,#0008)}
+    .feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.feature-card{display:flex;gap:15px;align-items:center;text-align:left;color:var(--ink);cursor:pointer;transition:.2s}.feature-card:hover{transform:translateY(-3px);border-color:#efb8c8}.feature-emoji{width:50px;height:50px;flex:none;border-radius:16px;background:#fff0f4;display:grid;place-items:center;font-size:1.5rem}.feature-card h3{margin:0 0 5px;font:600 1.1rem "Playfair Display",serif}.feature-card p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.5}
+    .chat-panel{height:530px;display:flex;flex-direction:column;padding:0;overflow:hidden}.chat-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}.online-dot{width:9px;height:9px;border-radius:50%;background:#65bd83;display:inline-block}.chat-messages{flex:1;overflow:auto;padding:20px;background:linear-gradient(#fffaf8,#fff6f8)}.bubble-row{display:flex;margin:10px 0}.bubble-row.mine{justify-content:flex-end}.bubble{max-width:min(78%,440px);padding:11px 14px;border-radius:17px;background:white;border:1px solid var(--line);box-shadow:0 3px 12px #9b607010;line-height:1.5;overflow-wrap:anywhere}.mine .bubble{background:#f9dce5;border-color:#f4cbd7}.bubble small{display:block;font-size:.68rem;color:#a78d96;margin-top:5px;text-align:right}.chat-form{display:flex;gap:9px;padding:14px;border-top:1px solid var(--line);background:white}.chat-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:13px;padding:13px;outline:none}.chat-form button{border:0;background:var(--pink-dark);color:white;border-radius:13px;padding:0 18px;font-weight:700}
+    .composer{display:flex;gap:10px;flex-wrap:wrap}.composer textarea{min-height:100px;resize:vertical}.item-list{display:grid;gap:12px;margin-top:17px}.saved-item{background:#fff;border:1px solid var(--line);padding:16px;border-radius:15px;line-height:1.6}.saved-item small{display:block;color:var(--muted);margin-top:7px}
+    .game-board{display:grid;grid-template-columns:repeat(3, minmax(65px,90px));gap:9px;margin:18px 0}.game-cell{height:82px;border:1px solid var(--line);border-radius:16px;background:#fff4f6;font-size:2rem;color:var(--pink-dark);font-family:"Playfair Display",serif}
+    .footer{text-align:center;color:#b39ba4;font-size:.78rem;padding:24px}
+    @media(max-width:800px){.auth-screen{grid-template-columns:1fr}.auth-art{min-height:35vh;height:35vh}.art-copy{bottom:8%;left:7%}.art-copy h1{font-size:2.5rem}.art-copy p{font-size:.85rem;margin-bottom:0}.auth-panel{padding:34px 22px 45px}.app-layout{grid-template-columns:1fr;margin-top:17px}.sidebar{position:static;display:flex;overflow:auto;padding:8px;gap:4px;border-radius:15px}.side-label{display:none}.nav-btn{white-space:nowrap;width:auto;padding:10px 12px;margin:0}.nav-icon{display:none}.welcome{min-height:220px;padding:25px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:1.4rem}}
+    @media(max-width:520px){.topbar{height:65px}.brand{font-size:1.05rem}.top-actions{gap:7px}.logout{padding:8px 10px;font-size:.78rem}.app-layout{width:94%}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.photo-grid{grid-template-columns:repeat(2,1fr)}.photo-card{height:145px}.feature-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.chat-panel{height:calc(100dvh - 250px);min-height:430px}.bubble{max-width:88%}.welcome h1{font-size:2.2rem}}
+  </style>
+</head>
+<body>
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-art">
+      <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1400&q=85" alt="A couple sharing a tender moment">
+      <div class="art-copy">
+        <h1 class="serif">A little world,<br>just for us.</h1>
+        <p>Our own corner of the universe — filled with tiny moments, big feelings, and memories that belong to only two hearts. ♡</p>
+      </div>
+    </div>
+    <div class="auth-panel">
+      <form class="auth-card" id="loginForm">
+        <div class="brand-mark">💗</div>
+        <div class="tiny muted" style="letter-spacing:2px;text-transform:uppercase;font-weight:700">A private place for two</div>
+        <h2 class="serif" style="margin-top:10px">Welcome home</h2>
+        <p>Sign in to step into Our Little World. This space is reserved for the two of you.</p>
+        <label for="email">Your email address</label>
+        <input class="field" id="email" type="email" placeholder="you@example.com" autocomplete="username" required>
+        <label for="password">Password</label>
+        <div class="password-wrap">
+          <input class="field" id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+          <button type="button" class="show-pass" id="togglePassword">Show</button>
+        </div>
+        <button class="btn btn-full" id="loginButton" type="submit">Enter our little world ♡</button>
+        <button class="text-btn" type="button" id="forgotPassword">Forgot password?</button>
+        <div id="authMessage" class="message" role="status"></div>
+        <div class="notice">🔒 Private access only. There is no public sign-up. Only the two approved accounts can enter.</div>
+      </form>
+    </div>
+  </section>
+
+  <div id="appScreen" class="hidden">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">💗</span><span>Our Little World</span></div>
+      <div class="top-actions"><span class="tiny muted" id="welcomeUser">Together, always</span><span class="avatar" id="userAvatar">♡</span><button class="logout" id="logoutButton">Log out</button></div>
+    </header>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="side-label">Our space</div>
+        <button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span>Home</button>
+        <button class="nav-btn" data-page="chat"><span class="nav-icon">♡</span>Our chat</button>
+        <button class="nav-btn" data-page="games"><span class="nav-icon">✧</span>Games</button>
+        <button class="nav-btn" data-page="letters"><span class="nav-icon">✉</span>Love letters</button>
+        <button class="nav-btn" data-page="memories"><span class="nav-icon">▧</span>Memories</button>
+      </aside>
+
+      <main class="content">
+        <section class="section active" id="page-home">
+          <div class="welcome">
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1400&q=85" alt="Romantic pink flowers">
+            <div class="welcome-copy"><div class="tiny" style="letter-spacing:2px;text-transform:uppercase">Your favourite place</div><h1 class="serif">Hello, lovebirds. ♡</h1><p>A thousand places in the world, but this little space is ours. Make today another beautiful memory.</p></div>
+          </div>
+          <div class="stats">
+            <div class="stat"><small>Our little universe</small><strong>Just us two</strong></div>
+            <div class="stat"><small>Today's reminder</small><strong>Choose love ♡</strong></div>
+            <div class="stat"><small>Our status</small><strong>Together</strong></div>
+          </div>
+          <div class="section-head"><div><h2 class="serif">Wander around</h2><p>Little things to make your day sweeter.</p></div></div>
+          <div class="feature-grid">
+            <button class="feature-card" data-goto="chat"><span class="feature-emoji">💌</span><span><h3>Send a little message</h3><p>Drop a thought, a smile, or a reminder that you care.</p></span></button>
+            <button class="feature-card" data-goto="games"><span class="feature-emoji">🎀</span><span><h3>Play together</h3><p>Challenge each other and make some memories.</p></span></button>
+            <button class="feature-card" data-goto="letters"><span class="feature-emoji">🌷</span><span><h3>Love letters</h3><p>Keep sweet words in your own private corner.</p></span></button>
+            <button class="feature-card" data-goto="memories"><span class="feature-emoji">📸</span><span><h3>Our memories</h3><p>Save moments you never want to forget.</p></span></button>
+          </div>
+          <div class="section-head"><div><h2 class="serif">A little inspiration</h2><p>Love is made of small moments.</p></div></div>
+          <div class="photo-grid">
+            <div class="photo-card"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=80" alt="Couple holding hands"><span>Side by side ♡</span></div>
+            <div class="photo-card"><img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=700&q=80" alt="Pink flowers"><span>Soft moments</span></div>
+            <div class="photo-card"><img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=700&q=80" alt="Romantic roses"><span>Little reminders</span></div>
+          </div>
+        </section>
+
+        <section class="section" id="page-chat">
+          <div class="section-head"><div><h2 class="serif">Our little chat 💬</h2><p>A private conversation, just between you two.</p></div></div>
+          <div class="panel chat-panel">
+            <div class="chat-head"><div class="avatar">♡</div><div><strong>Our conversation</strong><div class="tiny muted"><span class="online-dot"></span> Private space for two</div></div></div>
+            <div id="chatMessages" class="chat-messages"><div class="muted tiny">Loading your conversation…</div></div>
+            <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="2000" placeholder="Write something sweet…" autocomplete="off" required><button type="submit" id="sendButton">Send ♡</button></form>
+          </div>
+        </section>
+
+        <section class="section" id="page-games">
+          <div class="section-head"><div><h2 class="serif">Let's play, love 🎲</h2><p>A tiny game break for two people who like making each other smile.</p></div></div>
+          <div class="feature-grid">
+            <div class="feature-card" style="cursor:default"><span class="feature-emoji">💭</span><span><h3>Would You Rather?</h3><p id="wyrQuestion">Would you rather relive your first conversation or your favourite date?</p><button class="text-btn" id="nextWyr">Next question ↗</button></span></div>
+            <div class="feature-card" style="cursor:default"><span class="feature-emoji">💞</span><span><h3>Love question</h3><p id="loveQuestion">What is one little thing I do that makes you smile?</p><button class="text-btn" id="nextLoveQuestion">Another question ↗</button></span></div>
+          </div>
+          <div class="section-head"><div><h2 class="serif">Tic-Tac-Toe</h2><p>Take turns. X starts!</p></div></div>
+          <div class="panel"><div id="gameStatus">It's X's turn.</div><div class="game-board" id="gameBoard"></div><button class="btn" id="resetGame">Play again</button></div>
+        </section>
+
+        <section class="section" id="page-letters">
+          <div class="section-head"><div><h2 class="serif">Love letters 💌</h2><p>Write down the words you want to keep.</p></div></div>
+          <div class="panel">
+            <form id="letterForm"><label for="letterTitle">A title for your letter</label><input class="field" id="letterTitle" maxlength="80" placeholder="For my favourite person…" required><label for="letterText">Your message</label><textarea class="field" id="letterText" rows="5" maxlength="4000" placeholder="Tell them something from your heart…" required></textarea><button class="btn" style="margin-top:15px" type="submit">Save this letter ♡</button></form>
+          </div>
+          <div class="item-list" id="lettersList"></div>
+        </section>
+
+        <section class="section" id="page-memories">
+          <div class="section-head"><div><h2 class="serif">Our memory jar 📸</h2><p>Save the moments you want to remember forever.</p></div></div>
+          <div class="panel"><form id="memoryForm"><label for="memoryTitle">Memory title</label><input class="field" id="memoryTitle" maxlength="80" placeholder="The day we couldn't stop laughing…" required><label for="memoryText">What happened?</label><textarea class="field" id="memoryText" rows="4" maxlength="3000" placeholder="Write a little story about this moment…" required></textarea><button class="btn" style="margin-top:15px" type="submit">Add to our memories ♡</button></form></div>
+          <div class="item-list" id="memoriesList"></div>
+          <p class="notice">Photo uploads will be added after we choose a free image-storage solution. For now, you can save written memories here.</p>
+        </section>
+        <div class="footer">Made with a little extra love · Our Little World ♡</div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // IMPORTANT: Replace every placeholder below with the values from Firebase
+    // Project settings > General > Your apps > SDK setup and configuration.
+    const firebaseConfig = {
+      apiKey: "AIzaSyB4rye8euXbc8saIVuMhvJX0ILe1IbsuaA",
+      authDomain: "our-little-world-231.firebaseapp.com",
+      projectId: "our-little-world-231",
+      storageBucket: "our-little-world-231.firebasestorage.app",
+      messagingSenderId: "519983111157",
+      appId: "1:519983111157:web:5092cadc0de07928749ebc"
+    };
+
+    const APPROVED_UIDS = [
+      "IvKGHa4bCHcBreF0FhBWxoxM8mf1", // You
+      "Bi6enkoSRDbuYFBp4dz5wZpydIN2"  // Your girlfriend
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const authScreen = $("authScreen"), appScreen = $("appScreen");
+    let auth, db, currentUser, stopChat, stopLetters, stopMemories;
+    const configReady = !Object.values(firebaseConfig).some(v => String(v).includes("PASTE_"));
+
+    function showMessage(text, type="error") {
+      const box = $("authMessage");
+      box.textContent = text; box.className = `message show ${type}`;
+    }
+    function showPage(page) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      $("page-" + page)?.classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    document.querySelectorAll("[data-page]").forEach(b => b.addEventListener("click", () => showPage(b.dataset.page)));
+    document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => showPage(b.dataset.goto)));
+    $("togglePassword").addEventListener("click", () => {
+      const p = $("password"); p.type = p.type === "password" ? "text" : "password";
+      $("togglePassword").textContent = p.type === "password" ? "Show" : "Hide";
+    });
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!configReady) { showMessage("First add your Firebase web configuration in the code, then try again."); return; }
+      const button = $("loginButton"); button.disabled = true; button.textContent = "Opening your little world…";
+      try {
+        await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
+      } catch (err) {
+        showMessage(err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/user-not-found"
+          ? "That email and password don't match. Please check them and try again."
+          : err.message);
+      } finally { button.disabled = false; button.textContent = "Enter our little world ♡"; }
+    });
+
+    $("forgotPassword").addEventListener("click", async () => {
+      const email = $("email").value.trim();
+      if (!email) { showMessage("Enter your email address first, then tap Forgot password."); return; }
+      try { await sendPasswordResetEmail(auth, email); showMessage("Password reset email sent. Check your inbox.", "ok"); }
+      catch (e) { showMessage(e.message); }
+    });
+
+    $("logoutButton").addEventListener("click", async () => { await signOut(auth); });
+    function enterApp(user) {
+      currentUser = user;
+      authScreen.classList.add("hidden"); appScreen.classList.remove("hidden");
+      $("welcomeUser").textContent = user.email || "Our little world";
+      $("userAvatar").textContent = (user.email || "♡").charAt(0).toUpperCase();
+      startChat(); startSavedLists();
+    }
+    function leaveApp() {
+      currentUser = null; appScreen.classList.add("hidden"); authScreen.classList.remove("hidden");
+      if (stopChat) stopChat(); if (stopLetters) stopLetters(); if (stopMemories) stopMemories();
+      $("password").value = "";
+    }
+
+    function startChat() {
+      if (stopChat) stopChat();
+      const q = query(collection(db, "rooms", "our-room", "messages"), orderBy("createdAt", "asc"));
+      stopChat = onSnapshot(q, snap => {
+        const box = $("chatMessages"); box.innerHTML = "";
+        if (snap.empty) { box.innerHTML = '<div class="muted tiny" style="text-align:center;margin-top:25px">This is the beginning of your little conversation. Send the first hello. ♡</div>'; return; }
+        snap.forEach(docSnap => {
+          const m = docSnap.data(), mine = m.uid === currentUser.uid;
+          const row = document.createElement("div"); row.className = "bubble-row" + (mine ? " mine" : "");
+          const bubble = document.createElement("div"); bubble.className = "bubble";
+          const content = document.createElement("div"); content.textContent = m.text || "";
+          const meta = document.createElement("small");
+          const date = m.createdAt?.toDate ? m.createdAt.toDate() : null;
+          meta.textContent = (mine ? "You" : (m.senderName || "My love")) + (date ? " · " + date.toLocaleString([], {hour:"2-digit",minute:"2-digit",day:"numeric",month:"short"}) : "");
+          bubble.append(content, meta); row.append(bubble); box.append(row);
+        });
+        box.scrollTop = box.scrollHeight;
+      }, err => { $("chatMessages").textContent = "Couldn't load messages: " + err.message; });
+    }
+    $("chatForm").addEventListener("submit", async e => {
+      e.preventDefault(); const input = $("chatInput"), text = input.value.trim();
+      if (!text || !currentUser) return;
+      $("sendButton").disabled = true;
+      try {
+        await addDoc(collection(db, "rooms", "our-room", "messages"), {
+          text, uid: currentUser.uid, senderName: currentUser.email, createdAt: serverTimestamp()
+        });
+        input.value = "";
+      } catch (err) { alert("Message could not be sent: " + err.message); }
+      finally { $("sendButton").disabled = false; input.focus(); }
+    });
+
+    function renderSaved(target, docs, emptyText) {
+      const box = $(target); box.innerHTML = "";
+      if (docs.empty) { box.innerHTML = `<div class="saved-item muted">${emptyText}</div>`; return; }
+      docs.forEach(d => {
+        const data = d.data(), item = document.createElement("article"); item.className = "saved-item";
+        const title = document.createElement("strong"); title.textContent = data.title || "A little note";
+        const body = document.createElement("div"); body.textContent = data.body || "";
+        const meta = document.createElement("small");
+        const date = data.createdAt?.toDate ? data.createdAt.toDate() : null;
+        meta.textContent = (data.senderName || "One of you") + (date ? " · " + date.toLocaleString() : "");
+        item.append(title, body, meta); box.append(item);
+      });
+    }
+    function startSavedLists() {
+      if (stopLetters) stopLetters(); if (stopMemories) stopMemories();
+      stopLetters = onSnapshot(query(collection(db,"loveLetters"),orderBy("createdAt","desc")),s=>renderSaved("lettersList",s,"No letters yet. Make the first one a little special. 💌"));
+      stopMemories = onSnapshot(query(collection(db,"memories"),orderBy("createdAt","desc")),s=>renderSaved("memoriesList",s,"Your memory jar is waiting for its first story. 📸"));
+    }
+    $("letterForm").addEventListener("submit", async e => {
+      e.preventDefault(); if (!currentUser) return;
+      try {
+        await addDoc(collection(db,"loveLetters"),{title:$("letterTitle").value.trim(),body:$("letterText").value.trim(),uid:currentUser.uid,senderName:currentUser.email,createdAt:serverTimestamp()});
+        e.target.reset(); alert("Your love letter has been saved. 💌");
+      } catch(err) { alert("Couldn't save the letter: " + err.message); }
+    });
+    $("memoryForm").addEventListener("submit", async e => {
+      e.preventDefault(); if (!currentUser) return;
+      try {
+        await addDoc(collection(db,"memories"),{title:$("memoryTitle").value.trim(),body:$("memoryText").value.trim(),uid:currentUser.uid,senderName:currentUser.email,createdAt:serverTimestamp()});
+        e.target.reset(); alert("A new memory has been added. ♡");
+      } catch(err) { alert("Couldn't save the memory: " + err.message); }
+    });
+
+    const wyr = [
+      "Would you rather relive your first conversation or your favourite date?",
+      "Would you rather spend a rainy day cuddling indoors or watch the sunset together?",
+      "Would you rather receive a handwritten letter or a surprise date?",
+      "Would you rather travel the world together or build a cosy home together?",
+      "Would you rather have a thousand little kisses or one long hug?"
+    ];
+    const loveQs = [
+      "What is one little thing I do that makes you smile?",
+      "When did you first realise I was special to you?",
+      "What is one adventure you want us to experience together?",
+      "What song reminds you of us, and why?",
+      "What is your favourite memory of the two of us?"
+    ];
+    $("nextWyr").addEventListener("click",()=>{$("wyrQuestion").textContent=wyr[Math.floor(Math.random()*wyr.length)];});
+    $("nextLoveQuestion").addEventListener("click",()=>{$("loveQuestion").textContent=loveQs[Math.floor(Math.random()*loveQs.length)];});
+
+    let board = Array(9).fill(""), turn = "X", gameOver = false;
+    const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    function drawBoard() {
+      const el=$("gameBoard");el.innerHTML="";
+      board.forEach((v,i)=>{const b=document.createElement("button");b.className="game-cell";b.textContent=v;b.setAttribute("aria-label",`Square ${i+1} ${v||"empty"}`);b.addEventListener("click",()=>play(i));el.append(b);});
+      $("gameStatus").textContent=gameOver ? (wins.some(line=>line.every(i=>board[i]===board[line[0]])) ? `${turn} wins! 💗` : "It's a draw! Play again?") : `It's ${turn}'s turn.`;
+    }
+    function play(i) {
+      if(board[i]||gameOver)return;board[i]=turn;
+      const won=wins.some(line=>line.every(j=>board[j]===turn));
+      if(won){gameOver=true;$("gameStatus").textContent=`${turn} wins! 💗`;}
+      else if(board.every(Boolean)){gameOver=true;$("gameStatus").textContent="It's a draw! Play again?";}
+      else{turn=turn==="X"?"O":"X";$("gameStatus").textContent=`It's ${turn}'s turn.`;}
+      drawBoard();
+    }
+    $("resetGame").addEventListener("click",()=>{board=Array(9).fill("");turn="X";gameOver=false;drawBoard();});
+    drawBoard();
+
+    if (configReady) {
+      try {
+        const app = initializeApp(firebaseConfig); auth = getAuth(app); db = getFirestore(app);
+        onAuthStateChanged(auth, user => {
+          if (!user) { leaveApp(); return; }
+          if (!APPROVED_UIDS.includes(user.uid)) {
+            signOut(auth); showMessage("This account hasn't been approved for Our Little World. Only the two invited accounts can enter."); return;
+          }
+          enterApp(user);
+        });
+      } catch (e) { showMessage("Firebase setup error: " + e.message); }
+    } else {
+      showMessage("Your page is ready for Firebase. Add your Firebase web configuration in the script before testing login.", "ok");
+    }
+  </script>
+</body>
+</html>
