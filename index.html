@@ -42,7 +42,7 @@
     .composer{display:flex;gap:10px;flex-wrap:wrap}.composer textarea{min-height:100px;resize:vertical}.item-list{display:grid;gap:12px;margin-top:17px}.saved-item{background:#fff;border:1px solid var(--line);padding:16px;border-radius:15px;line-height:1.6}.saved-item small{display:block;color:var(--muted);margin-top:7px}
     .game-board{display:grid;grid-template-columns:repeat(3, minmax(65px,90px));gap:9px;margin:18px 0}.game-cell{height:82px;border:1px solid var(--line);border-radius:16px;background:#fff4f6;font-size:2rem;color:var(--pink-dark);font-family:"Playfair Display",serif}
     .game-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 28px rgba(160,91,113,.06)}.game-card h3{font:600 1.25rem "Playfair Display",serif;margin:0 0 8px}.game-card p{color:var(--muted);line-height:1.65;min-height:54px}.game-actions{display:flex;gap:8px;flex-wrap:wrap}.game-actions .btn{padding:10px 14px;font-size:.86rem}.btn-soft{background:#fff0f4;color:var(--pink-dark);box-shadow:none;border:1px solid var(--line)}.prompt-box{background:#fff5f7;border:1px dashed #edbdcb;border-radius:15px;padding:15px;color:#76505e;font-weight:600;line-height:1.6;margin:12px 0;min-height:74px}
-    .footer{text-align:center;color:#b39ba4;font-size:.78rem;padding:24px}
+    .game-play{margin-top:18px;background:linear-gradient(135deg,#fff 0%,#fff1f5 100%);border:1px solid #f0d5df;border-radius:22px;padding:20px;box-shadow:var(--shadow)}.game-play-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.game-play textarea{width:100%;min-height:105px;resize:vertical;border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff;color:var(--ink);outline:none;margin:12px 0}.game-play textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f9e2e9}.game-feed{display:grid;gap:10px;margin-top:16px;max-height:440px;overflow:auto}.game-answer{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 15px}.game-answer.mine{background:#fff0f4}.game-answer strong{font-size:.82rem;color:var(--pink-dark)}.game-answer p{margin:7px 0;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.game-answer small{color:var(--muted);font-size:.72rem}.quick-replies{display:flex;gap:8px;flex-wrap:wrap}.quick-replies button{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 12px}.footer{text-align:center;color:#b39ba4;font-size:.78rem;padding:24px}
     @media(max-width:800px){.auth-screen{grid-template-columns:1fr}.auth-art{min-height:35vh;height:35vh}.art-copy{bottom:8%;left:7%}.art-copy h1{font-size:2.5rem}.art-copy p{font-size:.85rem;margin-bottom:0}.auth-panel{padding:34px 22px 45px}.app-layout{grid-template-columns:1fr;margin-top:17px}.sidebar{position:static;display:flex;overflow:auto;padding:8px;gap:4px;border-radius:15px}.side-label{display:none}.nav-btn{white-space:nowrap;width:auto;padding:10px 12px;margin:0}.nav-icon{display:none}.welcome{min-height:220px;padding:25px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:1.4rem}}
     @media(max-width:520px){.topbar{height:65px}.brand{font-size:1.05rem}.top-actions{gap:7px}.logout{padding:8px 10px;font-size:.78rem}.app-layout{width:94%}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.photo-grid{grid-template-columns:repeat(2,1fr)}.photo-card{height:145px}.feature-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.chat-panel{height:calc(100dvh - 250px);min-height:430px}.bubble{max-width:88%}.welcome h1{font-size:2.2rem}}
   </style>
@@ -161,6 +161,18 @@
               <div class="game-actions"><button class="btn btn-soft" id="nextLoveQuestion">Another question ↗</button></div>
             </div>
           </div>
+          <div class="game-play" id="gamePlayPanel">
+            <div class="game-play-head"><div><div class="tiny muted" style="text-transform:uppercase;letter-spacing:1.5px;font-weight:700">Your turn to answer</div><h3 class="serif" id="activeGameTitle" style="margin:5px 0">💗 Pick a game above</h3></div><span class="tiny muted">Answers appear on both phones</span></div>
+            <div class="prompt-box" id="activeGamePrompt">Choose a game above. When a question appears, type your answer here and send it to your person. ♡</div>
+            <form id="gameAnswerForm">
+              <label for="gameAnswerInput">Type your answer</label>
+              <textarea id="gameAnswerInput" maxlength="1200" placeholder="Tell them what you really think… 💕" required></textarea>
+              <div class="quick-replies"><button type="button" data-quick="❤️">❤️</button><button type="button" data-quick="😘">😘</button><button type="button" data-quick="🥰">🥰</button><button type="button" data-quick="😂">😂</button><button type="button" data-quick="I choose you. 💗">I choose you 💗</button></div>
+              <div class="game-actions" style="margin-top:13px"><button class="btn" id="sendGameAnswer" type="submit">Send my answer ♡</button><button class="btn btn-soft" id="clearGameAnswer" type="button">Clear</button></div>
+            </form>
+            <div class="section-head" style="margin:22px 0 10px"><div><h3 class="serif" style="margin:0">Your game moments 💌</h3><p>Every answer stays here for both of you.</p></div></div>
+            <div class="game-feed" id="gameAnswersFeed"><div class="saved-item muted">Your answers will appear here.</div></div>
+          </div>
           <div class="section-head"><div><h2 class="serif">Tic-Tac-Toe ✨</h2><p>Take turns. X starts!</p></div></div>
           <div class="panel"><div id="gameStatus">It's X's turn.</div><div class="game-board" id="gameBoard"></div><button class="btn" id="resetGame">Play again</button></div>
         </section>
@@ -207,7 +219,8 @@
 
     const $ = (id) => document.getElementById(id);
     const authScreen = $("authScreen"), appScreen = $("appScreen");
-    let auth, db, currentUser, stopChat, stopLetters, stopMemories;
+    let auth, db, currentUser, stopChat, stopLetters, stopMemories, stopGameResponses;
+    let activeGameName = "Our little game", activeGamePrompt = "";
     const configReady = !Object.values(firebaseConfig).some(v => String(v).includes("PASTE_"));
 
     function showMessage(text, type="error") {
@@ -253,11 +266,11 @@
       authScreen.classList.add("hidden"); appScreen.classList.remove("hidden");
       $("welcomeUser").textContent = user.email || "Our little world";
       $("userAvatar").textContent = (user.email || "♡").charAt(0).toUpperCase();
-      startChat(); startSavedLists();
+      startChat(); startSavedLists(); startGameResponses();
     }
     function leaveApp() {
       currentUser = null; appScreen.classList.add("hidden"); authScreen.classList.remove("hidden");
-      if (stopChat) stopChat(); if (stopLetters) stopLetters(); if (stopMemories) stopMemories();
+      if (stopChat) stopChat(); if (stopLetters) stopLetters(); if (stopMemories) stopMemories(); if (stopGameResponses) stopGameResponses();
       $("password").value = "";
     }
 
@@ -398,15 +411,59 @@
       "What is something new you would love us to learn together?",
       "What do you think makes our relationship unique?"
     ];
-    function setPrompt(id, list) { $(id).textContent = pick(list); }
-    $("truthButton").addEventListener("click",()=>setPrompt("truthDarePrompt",truths));
-    $("dareButton").addEventListener("click",()=>setPrompt("truthDarePrompt",dares));
-    $("nextTruthDare").addEventListener("click",()=>setPrompt("truthDarePrompt",[...truths,...dares]));
-    $("nextWyr").addEventListener("click",()=>setPrompt("wyrQuestion",wyr));
-    $("nextLikely").addEventListener("click",()=>setPrompt("likelyQuestion",likely));
-    $("nextFinish").addEventListener("click",()=>setPrompt("finishPrompt",finish));
-    $("nextCompliment").addEventListener("click",()=>setPrompt("complimentPrompt",compliments));
-    $("nextLoveQuestion").addEventListener("click",()=>setPrompt("loveQuestion",loveQs));
+    function activateGame(name, prompt) {
+      activeGameName = name; activeGamePrompt = prompt;
+      $("activeGameTitle").textContent = name;
+      $("activeGamePrompt").textContent = prompt;
+      $("gameAnswerInput").focus();
+      $("gamePlayPanel").scrollIntoView({behavior:"smooth",block:"center"});
+    }
+    function setPrompt(id, list, name) {
+      const prompt = pick(list); $(id).textContent = prompt; activateGame(name, prompt);
+    }
+    $("truthButton").addEventListener("click",()=>setPrompt("truthDarePrompt",truths,"💋 Truth time"));
+    $("dareButton").addEventListener("click",()=>setPrompt("truthDarePrompt",dares,"🎀 Dare time"));
+    $("nextTruthDare").addEventListener("click",()=>setPrompt("truthDarePrompt",[...truths,...dares],"💞 Surprise challenge"));
+    $("nextWyr").addEventListener("click",()=>setPrompt("wyrQuestion",wyr,"💕 Would you rather?"));
+    $("nextLikely").addEventListener("click",()=>setPrompt("likelyQuestion",likely,"🥰 Who is more likely?"));
+    $("nextFinish").addEventListener("click",()=>setPrompt("finishPrompt",finish,"💌 Finish the sentence"));
+    $("nextCompliment").addEventListener("click",()=>setPrompt("complimentPrompt",compliments,"🌹 Compliment challenge"));
+    $("nextLoveQuestion").addEventListener("click",()=>setPrompt("loveQuestion",loveQs,"💞 Love question"));
+    document.querySelectorAll("[data-quick]").forEach(b=>b.addEventListener("click",()=>{
+      const input=$("gameAnswerInput"); input.value += (input.value ? " " : "") + b.dataset.quick; input.focus();
+    }));
+    $("clearGameAnswer").addEventListener("click",()=>$("gameAnswerInput").value="");
+    $("gameAnswerForm").addEventListener("submit",async e=>{
+      e.preventDefault(); const answer=$("gameAnswerInput").value.trim();
+      if(!answer || !currentUser) return;
+      const button=$("sendGameAnswer"); button.disabled=true; button.textContent="Sending…";
+      try {
+        await addDoc(collection(db,"coupleGameResponses"),{
+          game:activeGameName, prompt:activeGamePrompt || "A little message for you", answer,
+          uid:currentUser.uid, senderName:currentUser.email || "My person", createdAt:serverTimestamp()
+        });
+        $("gameAnswerInput").value="";
+      } catch(err) { alert("Your answer could not be sent: " + err.message); }
+      finally { button.disabled=false; button.textContent="Send my answer ♡"; }
+    });
+    function startGameResponses(){
+      if(stopGameResponses) stopGameResponses();
+      const q=query(collection(db,"coupleGameResponses"),orderBy("createdAt","asc"));
+      stopGameResponses=onSnapshot(q,snap=>{
+        const feed=$("gameAnswersFeed"); feed.innerHTML="";
+        if(snap.empty){feed.innerHTML='<div class="saved-item muted">No answers yet. Pick a game and send the first one. 💗</div>';return;}
+        const docs=snap.docs.slice(-40);
+        docs.forEach(d=>{
+          const data=d.data(), card=document.createElement("article"); card.className="game-answer"+(data.uid===currentUser?.uid?" mine":"");
+          const heading=document.createElement("strong"); heading.textContent=(data.senderName||"One of you")+" · "+(data.game||"Game");
+          const question=document.createElement("div"); question.className="tiny muted"; question.textContent=data.prompt||"";
+          const answer=document.createElement("p"); answer.textContent=data.answer||"";
+          const time=document.createElement("small"); const date=data.createdAt?.toDate?data.createdAt.toDate():null; time.textContent=date?date.toLocaleString():"Just now";
+          card.append(heading,question,answer,time); feed.append(card);
+        });
+        feed.scrollTop=feed.scrollHeight;
+      },err=>{$("gameAnswersFeed").textContent="Couldn't load game answers: "+err.message;});
+    }
 
     let board = Array(9).fill(""), turn = "X", gameOver = false;
     const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
