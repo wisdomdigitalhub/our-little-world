@@ -48,10 +48,27 @@
     .game-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 28px rgba(160,91,113,.06)}.game-card h3{font:600 1.25rem "Playfair Display",serif;margin:0 0 8px}.game-card p{color:var(--muted);line-height:1.65;min-height:54px}.game-actions{display:flex;gap:8px;flex-wrap:wrap}.game-actions .btn{padding:10px 14px;font-size:.86rem}.btn-soft{background:#fff0f4;color:var(--pink-dark);box-shadow:none;border:1px solid var(--line)}.prompt-box{background:#fff5f7;border:1px dashed #edbdcb;border-radius:15px;padding:15px;color:#76505e;font-weight:600;line-height:1.6;margin:12px 0;min-height:74px}
     .game-play{margin-top:18px;background:linear-gradient(135deg,#fff 0%,#fff1f5 100%);border:1px solid #f0d5df;border-radius:22px;padding:20px;box-shadow:var(--shadow)}.live-scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.live-score{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px}.live-score strong{display:block;color:var(--pink-dark);font:600 1.5rem "Playfair Display",serif}.reaction-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.reaction-row button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px}.reaction-row button:active{transform:scale(.96)}.live-ttt-board{display:grid;grid-template-columns:repeat(3,minmax(70px,100px));gap:9px;justify-content:center;margin:18px auto}.live-ttt-cell{height:86px;border:1px solid #edc5d1;border-radius:17px;background:#fff;font-size:2rem;color:var(--pink-dark);font-family:"Playfair Display",serif;box-shadow:0 4px 12px #9b607010}.live-ttt-cell:disabled{opacity:1;cursor:default}.live-ttt-cell:empty{background:#fff7f9}.online-pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#63bd82;box-shadow:0 0 0 5px #63bd8220;margin-right:6px}.game-play-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.game-play textarea{width:100%;min-height:105px;resize:vertical;border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff;color:var(--ink);outline:none;margin:12px 0}.game-play textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f9e2e9}.game-feed{display:grid;gap:10px;margin-top:16px;max-height:440px;overflow:auto}.game-answer{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 15px}.game-answer.mine{background:#fff0f4}.game-answer strong{font-size:.82rem;color:var(--pink-dark)}.game-answer p{margin:7px 0;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.game-answer small{color:var(--muted);font-size:.72rem}.quick-replies{display:flex;gap:8px;flex-wrap:wrap}.quick-replies button{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 12px}.footer{text-align:center;color:#b39ba4;font-size:.78rem;padding:24px}
 
-    .call-video-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-    .call-video-grid video{width:100%;min-height:150px;max-height:340px;object-fit:cover;background:#392633;border-radius:16px}
-    #remoteCallVideo{aspect-ratio:4/3}#localCallVideo{aspect-ratio:4/3}
-    @media(max-width:520px){.call-video-grid{grid-template-columns:1fr}.call-video-grid video{max-height:260px}.call-video-grid #localCallVideo{max-height:160px}}
+    /* WhatsApp-inspired immersive call stage */
+    #activeCallPanel.call-active{position:fixed;inset:0;z-index:9998;background:#100d13;color:#fff;margin:0!important;padding:0;display:flex;flex-direction:column;overflow:auto}
+    .call-stage{position:relative;flex:1;min-height:48vh;background:#17121a;display:grid;place-items:center;overflow:hidden}
+    .call-video-grid{position:absolute;inset:0;display:block;margin:0;background:#17121a}
+    .call-video-grid video{display:block;object-fit:cover;background:#241b25}
+    #remoteCallVideo{width:100%;height:100%;min-height:48vh;max-height:none;object-fit:cover;border-radius:0;aspect-ratio:auto}
+    #localCallVideo{position:absolute;right:16px;top:16px;width:clamp(104px,25vw,190px);height:clamp(145px,30vh,245px);min-height:0;max-height:none;aspect-ratio:3/4;object-fit:cover;border:2px solid #ffffffb8;border-radius:20px;box-shadow:0 8px 28px #0008;z-index:2}
+    .call-topbar{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;background:linear-gradient(#0009,transparent);color:white}
+    .call-bottom{position:relative;z-index:3;padding:12px 16px max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#100d13 22%);display:grid;gap:12px}
+    .call-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+    .call-controls .btn{min-width:112px;border-radius:999px;padding:13px 17px}
+    .call-controls #endCallButton{background:#d94358}
+    .call-filter-panel{background:#ffffff12;border:1px solid #ffffff24;border-radius:18px;padding:12px;display:grid;gap:10px}
+    .call-filter-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:center}
+    .call-filter-panel label{color:#fff;font-size:.72rem;margin:0 0 5px}
+    .call-filter-panel select,.call-filter-panel input[type=range]{width:100%;accent-color:#f19ab5}
+    .call-filter-panel select{padding:9px;border-radius:10px;border:1px solid #ffffff38;background:#302631;color:white}
+    .call-filter-panel input[type=range]{padding:0}
+    .call-filter-toggle{justify-self:center;border:1px solid #ffffff35;background:#ffffff16;color:#fff;border-radius:999px;padding:8px 15px}
+    #callFilterPanel[hidden]{display:none}
+    @media(max-width:600px){.call-stage{min-height:55vh}.call-topbar{padding:12px}.call-bottom{padding-left:10px;padding-right:10px}.call-filter-row{grid-template-columns:repeat(2,minmax(0,1fr))}.call-controls{gap:7px}.call-controls .btn{min-width:0;flex:1;padding:12px 9px;font-size:.78rem}#localCallVideo{right:10px;top:10px;width:112px;height:155px}}
 
 
     .filter-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,220px);gap:9px;margin:10px 0 12px;align-items:center}
@@ -188,9 +205,25 @@
             <div class="game-actions"><button class="btn" id="startVoiceCall" type="button">☎ Voice call</button><button class="btn btn-soft" id="startVideoCall" type="button">▣ Video call</button></div>
             <div id="incomingCallBox" class="saved-item hidden" style="margin-top:16px"><strong id="incomingCallTitle">Incoming call</strong><p id="incomingCallText" class="tiny muted">Your person is calling.</p><div class="game-actions"><button class="btn" id="acceptCallButton" type="button">Accept ♡</button><button class="btn btn-soft" id="rejectCallButton" type="button">Decline</button></div></div>
             <div id="activeCallPanel" class="hidden" style="margin-top:16px">
-              <div class="saved-item"><strong id="activeCallTitle">Connecting…</strong><p class="tiny muted" id="callTimer">00:00</p></div>
-              <div class="call-video-grid"><video id="remoteCallVideo" autoplay playsinline></video><video id="localCallVideo" autoplay muted playsinline></video></div>
-              <div class="game-actions" style="margin-top:12px"><button class="btn btn-soft" id="toggleMuteButton" type="button">Mute microphone</button><button class="btn btn-soft" id="toggleCameraButton" type="button">Turn camera off</button><button class="btn" id="endCallButton" type="button">End call</button></div>
+              <div class="call-topbar"><div><strong id="activeCallTitle">Connecting…</strong><div class="tiny" id="callTimer">00:00</div></div><span class="tiny" id="callConnectionStatusLive">Securing your connection…</span></div>
+              <div class="call-stage"><div class="call-video-grid"><video id="remoteCallVideo" autoplay playsinline></video><video id="localCallVideo" autoplay muted playsinline></video></div></div>
+              <div class="call-bottom">
+                <button class="call-filter-toggle" id="toggleCallFilters" type="button">✨ Video filters & adjustments</button>
+                <div class="call-filter-panel" id="callFilterPanel" hidden>
+                  <div class="call-filter-row">
+                    <div><label for="callFilterPreset">Filter style</label><select id="callFilterPreset"><option value="none">Original</option><option value="natural">Natural</option><option value="warm">Warm glow</option><option value="blush">Blush pink</option><option value="rose">Rose gold</option><option value="dreamy">Dreamy soft</option><option value="vintage">Vintage</option><option value="cool">Cool tone</option><option value="cinema">Cinema</option><option value="mono">Black & white</option><option value="sepia">Sepia</option><option value="pastel">Pastel</option><option value="golden">Golden hour</option><option value="soft">Soft light</option><option value="vivid">Vivid</option><option value="romantic">Romantic pink</option><option value="noir">Noir</option><option value="faded">Faded film</option><option value="sunset">Sunset</option><option value="ice">Icy blue</option></select></div>
+                    <div><label for="callBrightness">Brightness</label><input id="callBrightness" type="range" min="60" max="150" value="100"></div>
+                    <div><label for="callContrast">Contrast</label><input id="callContrast" type="range" min="60" max="160" value="100"></div>
+                    <div><label for="callSaturation">Saturation</label><input id="callSaturation" type="range" min="0" max="200" value="100"></div>
+                    <div><label for="callWarmth">Warmth</label><input id="callWarmth" type="range" min="-40" max="40" value="0"></div>
+                    <div><label for="callBlur">Soft focus</label><input id="callBlur" type="range" min="0" max="4" value="0"></div>
+                    <div><label for="callZoom">Zoom</label><input id="callZoom" type="range" min="100" max="160" value="100"></div>
+                    <div><label for="callFilterIntensity">Filter intensity</label><input id="callFilterIntensity" type="range" min="0" max="100" value="100"></div>
+                    <div><label>&nbsp;</label><button class="btn btn-soft" id="resetCallFilters" type="button">Reset all</button></div>
+                  </div>
+                </div>
+                <div class="call-controls"><button class="btn btn-soft" id="toggleMuteButton" type="button">Mute mic</button><button class="btn btn-soft" id="toggleCameraButton" type="button">Camera off</button><button class="btn" id="endCallButton" type="button">End call</button></div>
+              </div>
             </div>
             <div class="saved-item tiny muted" style="margin-top:16px">Calls use your phones' internet connection. Free STUN servers are used; some mobile or Wi-Fi networks may need a TURN relay for reliable connections.</div>
           </div>
@@ -789,6 +822,7 @@
     let activeCallId=null, activeCallType=null, peerConnection=null, localCallStream=null;
     let stopIncomingCallListener=null, stopCurrentCallListener=null, stopRemoteCandidates=null;
     let callTimer=null, callStartedAt=0, microphoneMuted=false, cameraDisabled=false, pendingIceCandidates=[];
+    let callFilterFrame=0, callFilterCanvas=null, callFilterStream=null, callFilterVideo=null, callFilterSettings={preset:"none",brightness:100,contrast:100,saturation:100,warmth:0,blur:0,zoom:100,intensity:100};
     const rtcConfiguration={iceServers:[
       {urls:"stun:stun.l.google.com:19302"},
       {urls:"stun:stun1.l.google.com:19302"}
@@ -818,9 +852,12 @@
       if(stopCurrentCallListener){stopCurrentCallListener();stopCurrentCallListener=null;}
       if(stopRemoteCandidates){stopRemoteCandidates();stopRemoteCandidates=null;}
       if(peerConnection){peerConnection.onicecandidate=null;peerConnection.ontrack=null;peerConnection.close();peerConnection=null;}
+      if(callFilterFrame)cancelAnimationFrame(callFilterFrame);callFilterFrame=0;
+      if(callFilterStream){callFilterStream.getTracks().forEach(t=>t.stop());callFilterStream=null;}
+      if(callFilterVideo){callFilterVideo.pause();callFilterVideo.srcObject=null;callFilterVideo.remove();callFilterVideo=null;}
       if(localCallStream){localCallStream.getTracks().forEach(t=>t.stop());localCallStream=null;}
       $("localCallVideo").srcObject=null;$("remoteCallVideo").srcObject=null;
-      $("activeCallPanel").classList.add("hidden");$("incomingCallBox").classList.add("hidden");
+      $("activeCallPanel").classList.add("hidden");$("activeCallPanel").classList.remove("call-active");document.body.classList.remove("olw-call-open");$("incomingCallBox").classList.add("hidden");
       if(callTimer){clearInterval(callTimer);callTimer=null;}
       activeCallId=null;activeCallType=null;pendingIncomingCallId=null;microphoneMuted=false;cameraDisabled=false;pendingIceCandidates=[];
       $("toggleMuteButton").textContent="Mute microphone";$("toggleCameraButton").textContent="Turn camera off";
@@ -830,29 +867,48 @@
       if(!navigator.mediaDevices?.getUserMedia)throw new Error("Camera and microphone access requires HTTPS and a supported browser. Open the GitHub Pages website in Chrome or Safari.");
       return await navigator.mediaDevices.getUserMedia({audio:true,video:type==="video"?{facingMode:"user"}:false});
     }
+    function readCallFilterSettings(){
+      callFilterSettings={preset:$("callFilterPreset")?.value||"none",brightness:+$("callBrightness")?.value||100,contrast:+$("callContrast")?.value||100,saturation:+$("callSaturation")?.value||100,warmth:+$("callWarmth")?.value||0,blur:+$("callBlur")?.value||0,zoom:+$("callZoom")?.value||100,intensity:+$("callFilterIntensity")?.value||100};
+    }
+    const callPresets={none:"",natural:"saturate(1.08)",warm:"sepia(.18) saturate(1.18)",blush:"sepia(.12) saturate(1.3) hue-rotate(325deg)",rose:"sepia(.2) saturate(1.25) hue-rotate(335deg)",dreamy:"brightness(1.08) saturate(.88)",vintage:"sepia(.42) contrast(.92) saturate(.8)",cool:"hue-rotate(12deg) saturate(.9)",cinema:"contrast(1.18) saturate(.82)",mono:"grayscale(1) contrast(1.08)",sepia:"sepia(1)",pastel:"brightness(1.12) saturate(.72)",golden:"sepia(.28) saturate(1.35) brightness(1.05)",soft:"brightness(1.08) contrast(.9) saturate(.95)",vivid:"saturate(1.65) contrast(1.08)",romantic:"sepia(.12) hue-rotate(330deg) saturate(1.4) brightness(1.04)",noir:"grayscale(1) contrast(1.45) brightness(.85)",faded:"sepia(.16) contrast(.82) saturate(.72)",sunset:"sepia(.25) hue-rotate(345deg) saturate(1.4)",ice:"hue-rotate(175deg) saturate(.8) brightness(1.05)"};
+    function callFilterCss(){
+      const f=callFilterSettings,base=callPresets[f.preset]||"";
+      const intensity=Math.max(0,Math.min(1,f.intensity/100));
+      let preset="";
+      if(base&&intensity>0){const map={sepia:/sepia\([^)]*\)/g,saturate:/saturate\([^)]*\)/g,contrast:/contrast\([^)]*\)/g,brightness:/brightness\([^)]*\)/g};preset=base.replace(/(sepia|saturate|contrast|brightness)\(([^)]+)\)/g,(all,k,v)=>{const n=parseFloat(v);const unit=v.includes("%")?"%":"";const neutral={sepia:0,saturate:1,contrast:1,brightness:1}[k];return `${k}(${neutral+(n-neutral)*intensity}${unit})`;});}
+      return `${preset} brightness(${f.brightness}%) contrast(${f.contrast}%) saturate(${f.saturation}%) ${f.warmth>0?`sepia(${f.warmth/100})`:f.warmth<0?`hue-rotate(${f.warmth*.35}deg)`:""} blur(${f.blur}px)`;
+    }
+    async function startCallVideoEffects(){
+      if(activeCallType!=="video"||!localCallStream?.getVideoTracks().length)return;
+      const source=document.createElement("video");source.muted=true;source.playsInline=true;source.srcObject=localCallStream;source.style.cssText="position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:-10px;top:-10px";document.body.append(source);callFilterVideo=source;
+      await source.play();
+      const canvas=document.createElement("canvas");canvas.width=720;canvas.height=960;callFilterCanvas=canvas;const ctx=canvas.getContext("2d",{alpha:false});
+      const output=canvas.captureStream(24);callFilterStream=output;
+      const processedTrack=output.getVideoTracks()[0];const sender=peerConnection?.getSenders().find(x=>x.track?.kind==="video");
+      if(sender&&processedTrack)await sender.replaceTrack(processedTrack);
+      $("localCallVideo").srcObject=output;$("localCallVideo").play().catch(()=>{});
+      const draw=()=>{if(!callFilterVideo||callFilterVideo.readyState<2){callFilterFrame=requestAnimationFrame(draw);return;}
+        readCallFilterSettings();const w=canvas.width,h=canvas.height,zoom=callFilterSettings.zoom/100;
+        ctx.save();ctx.clearRect(0,0,w,h);ctx.filter=callFilterCss();ctx.translate(w/2,h/2);ctx.scale(zoom,zoom);
+        const sw=callFilterVideo.videoWidth||w,sh=callFilterVideo.videoHeight||h;const scale=Math.max(w/sw,h/sh);const dw=sw*scale,dh=sh*scale;ctx.drawImage(callFilterVideo,-dw/2,-dh/2,dw,dh);ctx.restore();callFilterFrame=requestAnimationFrame(draw);};
+      draw();
+    }
     function attachPeerHandlers(callId,side){
       peerConnection=new RTCPeerConnection(rtcConfiguration);
       localCallStream.getTracks().forEach(track=>peerConnection.addTrack(track,localCallStream));
       $("localCallVideo").srcObject=localCallStream;
-      peerConnection.ontrack=event=>{
-        const stream=event.streams?.[0];if(stream){$("remoteCallVideo").srcObject=stream;$("remoteCallVideo").play().catch(()=>{});}
-      };
-      peerConnection.onconnectionstatechange=()=>{
-        const state=peerConnection?.connectionState;
-        if(state==="connected")setCallStatus("Connected — enjoy your call 💗");
-        else if(state==="disconnected")setCallStatus("Connection interrupted. Trying to reconnect…");
-        else if(state==="failed")setCallStatus("Connection failed. This network may need a TURN relay.");
-      };
-      peerConnection.onicecandidate=async event=>{
-        if(!event.candidate||!activeCallId)return;
-        try{await addDoc(callCandidatesRef(callId,side),event.candidate.toJSON());}
-        catch(e){console.warn("Could not send ICE candidate:",e);}
-      };
-      $("activeCallPanel").classList.remove("hidden");
+      peerConnection.ontrack=event=>{const stream=event.streams?.[0];if(stream){$("remoteCallVideo").srcObject=stream;$("remoteCallVideo").play().catch(()=>{});}};
+      peerConnection.onconnectionstatechange=()=>{const state=peerConnection?.connectionState;const msg=state==="connected"?"Connected 💗":state==="disconnected"?"Reconnecting…":state==="failed"?"Network connection failed":"Connecting…";setCallStatus(msg);if($("callConnectionStatusLive"))$("callConnectionStatusLive").textContent=msg;};
+      peerConnection.onicecandidate=async event=>{if(!event.candidate||!activeCallId)return;try{await addDoc(callCandidatesRef(callId,side),event.candidate.toJSON());}catch(e){console.warn("Could not send ICE candidate:",e);}};
+      $("activeCallPanel").classList.remove("hidden");$("activeCallPanel").classList.add("call-active");document.body.classList.add("olw-call-open");
       $("activeCallTitle").textContent=activeCallType==="video"?"Video call with your person 💗":"Voice call with your person 💗";
-      callStartedAt=Date.now();
-      callTimer=setInterval(()=>{const sec=Math.floor((Date.now()-callStartedAt)/1000);$("callTimer").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");},1000);
+      $("callFilterPanel").hidden=activeCallType!=="video";
+      if(activeCallType==="video")startCallVideoEffects().catch(e=>{console.warn("Video effects unavailable; using original camera:",e);$("localCallVideo").srcObject=localCallStream;});
+      callStartedAt=Date.now();callTimer=setInterval(()=>{const sec=Math.floor((Date.now()-callStartedAt)/1000);$("callTimer").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");},1000);
     }
+    ["callFilterPreset","callBrightness","callContrast","callSaturation","callWarmth","callBlur","callZoom","callFilterIntensity"].forEach(id=>$(id)?.addEventListener("input",readCallFilterSettings));
+    $("toggleCallFilters")?.addEventListener("click",()=>{$("callFilterPanel").hidden=!$("callFilterPanel").hidden;});
+    $("resetCallFilters")?.addEventListener("click",()=>{const defaults={callFilterPreset:"none",callBrightness:100,callContrast:100,callSaturation:100,callWarmth:0,callBlur:0,callZoom:100,callFilterIntensity:100};Object.entries(defaults).forEach(([id,v])=>$(id).value=v);readCallFilterSettings();});
     function listenForCallChanges(callId,localRole){
       if(stopCurrentCallListener)stopCurrentCallListener();
       stopCurrentCallListener=onSnapshot(callDocRef(callId),async snap=>{
@@ -982,6 +1038,14 @@
       if (installButton) installButton.hidden = true;
     });
 
+    function refreshNotificationButton(){
+      if(!notifyButton)return;
+      if(!("Notification" in window)){notifyButton.textContent="Alerts unsupported";notifyButton.title="This browser does not support web notifications.";return;}
+      notifyButton.textContent=Notification.permission==="granted"?"Alerts enabled ✓":Notification.permission==="denied"?"Enable alerts in browser settings":"Enable alerts";
+      notifyButton.title=Notification.permission==="denied"?"Notifications were blocked. Change this site's permission in browser settings.":"Tap to enable notifications on this device.";
+    }
+    refreshNotificationButton();
+    document.addEventListener("visibilitychange",refreshNotificationButton);
     notifyButton?.addEventListener("click", async () => {
       if (!("Notification" in window)) {
         alert("This browser does not support notifications. You can still see messages inside Our Little World.");
@@ -989,7 +1053,7 @@
       }
       try {
         const permission = await Notification.requestPermission();
-        notifyButton.textContent = permission === "granted" ? "Alerts enabled ✓" : "Alerts not enabled";
+        refreshNotificationButton();
         if (permission === "granted" && "serviceWorker" in navigator) {
           const registration = await navigator.serviceWorker.ready;
           registration.showNotification("Our Little World 💗", {
