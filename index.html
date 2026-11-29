@@ -41,6 +41,7 @@
     .chat-panel{height:530px;display:flex;flex-direction:column;padding:0;overflow:hidden}.chat-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}.online-dot{width:9px;height:9px;border-radius:50%;background:#65bd83;display:inline-block}.chat-messages{flex:1;overflow:auto;padding:20px;background:linear-gradient(#fffaf8,#fff6f8)}.bubble-row{display:flex;margin:10px 0}.bubble-row.mine{justify-content:flex-end}.bubble{max-width:min(78%,440px);padding:11px 14px;border-radius:17px;background:white;border:1px solid var(--line);box-shadow:0 3px 12px #9b607010;line-height:1.5;overflow-wrap:anywhere}.mine .bubble{background:#f9dce5;border-color:#f4cbd7}.bubble small{display:block;font-size:.68rem;color:#a78d96;margin-top:5px;text-align:right}.chat-form{display:flex;gap:9px;padding:14px;border-top:1px solid var(--line);background:white}.chat-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:13px;padding:13px;outline:none}.chat-form button{border:0;background:var(--pink-dark);color:white;border-radius:13px;padding:0 18px;font-weight:700}
     .composer{display:flex;gap:10px;flex-wrap:wrap}.composer textarea{min-height:100px;resize:vertical}.item-list{display:grid;gap:12px;margin-top:17px}.saved-item{background:#fff;border:1px solid var(--line);padding:16px;border-radius:15px;line-height:1.6}.saved-item small{display:block;color:var(--muted);margin-top:7px}
     .game-board{display:grid;grid-template-columns:repeat(3, minmax(65px,90px));gap:9px;margin:18px 0}.game-cell{height:82px;border:1px solid var(--line);border-radius:16px;background:#fff4f6;font-size:2rem;color:var(--pink-dark);font-family:"Playfair Display",serif}
+    .game-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 28px rgba(160,91,113,.06)}.game-card h3{font:600 1.25rem "Playfair Display",serif;margin:0 0 8px}.game-card p{color:var(--muted);line-height:1.65;min-height:54px}.game-actions{display:flex;gap:8px;flex-wrap:wrap}.game-actions .btn{padding:10px 14px;font-size:.86rem}.btn-soft{background:#fff0f4;color:var(--pink-dark);box-shadow:none;border:1px solid var(--line)}.prompt-box{background:#fff5f7;border:1px dashed #edbdcb;border-radius:15px;padding:15px;color:#76505e;font-weight:600;line-height:1.6;margin:12px 0;min-height:74px}
     .footer{text-align:center;color:#b39ba4;font-size:.78rem;padding:24px}
     @media(max-width:800px){.auth-screen{grid-template-columns:1fr}.auth-art{min-height:35vh;height:35vh}.art-copy{bottom:8%;left:7%}.art-copy h1{font-size:2.5rem}.art-copy p{font-size:.85rem;margin-bottom:0}.auth-panel{padding:34px 22px 45px}.app-layout{grid-template-columns:1fr;margin-top:17px}.sidebar{position:static;display:flex;overflow:auto;padding:8px;gap:4px;border-radius:15px}.side-label{display:none}.nav-btn{white-space:nowrap;width:auto;padding:10px 12px;margin:0}.nav-icon{display:none}.welcome{min-height:220px;padding:25px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:1.4rem}}
     @media(max-width:520px){.topbar{height:65px}.brand{font-size:1.05rem}.top-actions{gap:7px}.logout{padding:8px 10px;font-size:.78rem}.app-layout{width:94%}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.photo-grid{grid-template-columns:repeat(2,1fr)}.photo-card{height:145px}.feature-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.chat-panel{height:calc(100dvh - 250px);min-height:430px}.bubble{max-width:88%}.welcome h1{font-size:2.2rem}}
@@ -127,12 +128,40 @@
         </section>
 
         <section class="section" id="page-games">
-          <div class="section-head"><div><h2 class="serif">Let's play, love 🎲</h2><p>A tiny game break for two people who like making each other smile.</p></div></div>
+          <div class="section-head"><div><h2 class="serif">Let's play, love 🎲</h2><p>Sweet, cheeky and romantic games made for just the two of you.</p></div></div>
           <div class="feature-grid">
-            <div class="feature-card" style="cursor:default"><span class="feature-emoji">💭</span><span><h3>Would You Rather?</h3><p id="wyrQuestion">Would you rather relive your first conversation or your favourite date?</p><button class="text-btn" id="nextWyr">Next question ↗</button></span></div>
-            <div class="feature-card" style="cursor:default"><span class="feature-emoji">💞</span><span><h3>Love question</h3><p id="loveQuestion">What is one little thing I do that makes you smile?</p><button class="text-btn" id="nextLoveQuestion">Another question ↗</button></span></div>
+            <div class="game-card">
+              <h3>💋 Truth or Dare</h3><p>Take turns choosing a truth or a playful dare. Keep it sweet, brave and fun!</p>
+              <div class="prompt-box" id="truthDarePrompt">Choose Truth or Dare to get your first challenge. 💗</div>
+              <div class="game-actions"><button class="btn" id="truthButton">Truth</button><button class="btn btn-soft" id="dareButton">Dare</button><button class="text-btn" id="nextTruthDare">Another ↗</button></div>
+            </div>
+            <div class="game-card">
+              <h3>💕 Flirty Would You Rather?</h3><p>Pick one and explain your choice to each other.</p>
+              <div class="prompt-box" id="wyrQuestion">Would you rather get a surprise hug or a handwritten love note?</div>
+              <div class="game-actions"><button class="btn btn-soft" id="nextWyr">Next question ↗</button></div>
+            </div>
+            <div class="game-card">
+              <h3>🥰 Who Is More Likely To…?</h3><p>Point to the person who best matches the question. Be honest!</p>
+              <div class="prompt-box" id="likelyQuestion">Who is more likely to send a good-morning message first?</div>
+              <div class="game-actions"><button class="btn btn-soft" id="nextLikely">Next question ↗</button></div>
+            </div>
+            <div class="game-card">
+              <h3>💌 Finish the Sentence</h3><p>Take turns completing this sentence for each other.</p>
+              <div class="prompt-box" id="finishPrompt">I feel most loved when you…</div>
+              <div class="game-actions"><button class="btn btn-soft" id="nextFinish">Give me another ↗</button></div>
+            </div>
+            <div class="game-card">
+              <h3>🌹 Compliment Challenge</h3><p>Give each other a genuine compliment based on the prompt.</p>
+              <div class="prompt-box" id="complimentPrompt">Tell your person one thing about their personality that you adore.</div>
+              <div class="game-actions"><button class="btn btn-soft" id="nextCompliment">New challenge ↗</button></div>
+            </div>
+            <div class="game-card">
+              <h3>💞 Love questions</h3><p>Ask each other a question and listen to the answer.</p>
+              <div class="prompt-box" id="loveQuestion">What is one little thing I do that makes you smile?</div>
+              <div class="game-actions"><button class="btn btn-soft" id="nextLoveQuestion">Another question ↗</button></div>
+            </div>
           </div>
-          <div class="section-head"><div><h2 class="serif">Tic-Tac-Toe</h2><p>Take turns. X starts!</p></div></div>
+          <div class="section-head"><div><h2 class="serif">Tic-Tac-Toe ✨</h2><p>Take turns. X starts!</p></div></div>
           <div class="panel"><div id="gameStatus">It's X's turn.</div><div class="game-board" id="gameBoard"></div><button class="btn" id="resetGame">Play again</button></div>
         </section>
 
@@ -172,7 +201,7 @@
     };
 
     const APPROVED_UIDS = [
-      "IvKGHa4bCHcBreF0FhBWxoxM8mf1", // You
+      "4N1vE7pFwXN22DyEPGkMHLe558J3", // You
       "Bi6enkoSRDbuYFBp4dz5wZpydIN2"  // Your girlfriend
     ];
 
@@ -297,22 +326,87 @@
       } catch(err) { alert("Couldn't save the memory: " + err.message); }
     });
 
+    const pick = list => list[Math.floor(Math.random() * list.length)];
+    const truths = [
+      "What was the first thing you noticed about me?",
+      "When do you miss me the most?",
+      "What is one cute nickname you secretly want me to call you?",
+      "What moment with me would you happily experience again?",
+      "What is something romantic you have always wanted us to do together?",
+      "What is one thing I do that gives you butterflies?",
+      "What is your favourite thing about the way we talk?",
+      "If you planned our perfect date, what would we do?",
+      "What song would you dedicate to me and why?",
+      "What is one little habit of mine you find adorable?"
+    ];
+    const dares = [
+      "Send me three emojis that describe how you feel about me.",
+      "Give me a brand-new cute nickname and explain it.",
+      "Write a two-line poem about us.",
+      "Describe our dream date in exactly five words.",
+      "Send a message starting with: 'If I were beside you right now…'",
+      "Give me your most creative compliment without using the words beautiful or cute.",
+      "Choose a love song for us and tell me why it fits.",
+      "Write a tiny 'Open when you miss me' note.",
+      "Tell me five things you appreciate about us.",
+      "Make up a funny title for our love story."
+    ];
     const wyr = [
-      "Would you rather relive your first conversation or your favourite date?",
-      "Would you rather spend a rainy day cuddling indoors or watch the sunset together?",
-      "Would you rather receive a handwritten letter or a surprise date?",
-      "Would you rather travel the world together or build a cosy home together?",
-      "Would you rather have a thousand little kisses or one long hug?"
+      "Would you rather get a surprise hug or a handwritten love note?",
+      "Would you rather have a sunset picnic or a cosy movie evening together?",
+      "Would you rather relive our first conversation or our favourite date?",
+      "Would you rather receive a sweet good-morning text or a thoughtful goodnight message?",
+      "Would you rather dance together in the rain or watch the stars together?",
+      "Would you rather plan a surprise for me or be surprised by me?",
+      "Would you rather have matching bracelets or matching phone wallpapers?",
+      "Would you rather spend a whole day laughing together or having deep conversations?",
+      "Would you rather get a jar of tiny love notes or a scrapbook of our memories?",
+      "Would you rather go on a spontaneous adventure or plan the perfect date?"
+    ];
+    const likely = [
+      "Who is more likely to send a good-morning message first?",
+      "Who is more likely to laugh at their own joke?",
+      "Who is more likely to plan a surprise date?",
+      "Who is more likely to fall asleep during a movie?",
+      "Who is more likely to remember a tiny detail from a conversation?",
+      "Who is more likely to say 'I miss you' first?",
+      "Who is more likely to take lots of pictures together?",
+      "Who is more likely to turn a small moment into a big memory?"
+    ];
+    const finish = [
+      "I feel most loved when you…",
+      "The moment I knew you were special was…",
+      "One thing I cannot wait to do with you is…",
+      "When I think of us, I always smile because…",
+      "My favourite way to spend time with you is…",
+      "A little thing I hope we never stop doing is…"
+    ];
+    const compliments = [
+      "Tell your person one thing about their personality that you adore.",
+      "Compliment something they do that makes your day better.",
+      "Tell them what makes their smile unforgettable to you.",
+      "Name one quality that makes you proud to be with them.",
+      "Describe their best feature without mentioning appearance.",
+      "Tell them one reason they make ordinary days feel special."
     ];
     const loveQs = [
       "What is one little thing I do that makes you smile?",
       "When did you first realise I was special to you?",
       "What is one adventure you want us to experience together?",
       "What song reminds you of us, and why?",
-      "What is your favourite memory of the two of us?"
+      "What is your favourite memory of the two of us?",
+      "What is something new you would love us to learn together?",
+      "What do you think makes our relationship unique?"
     ];
-    $("nextWyr").addEventListener("click",()=>{$("wyrQuestion").textContent=wyr[Math.floor(Math.random()*wyr.length)];});
-    $("nextLoveQuestion").addEventListener("click",()=>{$("loveQuestion").textContent=loveQs[Math.floor(Math.random()*loveQs.length)];});
+    function setPrompt(id, list) { $(id).textContent = pick(list); }
+    $("truthButton").addEventListener("click",()=>setPrompt("truthDarePrompt",truths));
+    $("dareButton").addEventListener("click",()=>setPrompt("truthDarePrompt",dares));
+    $("nextTruthDare").addEventListener("click",()=>setPrompt("truthDarePrompt",[...truths,...dares]));
+    $("nextWyr").addEventListener("click",()=>setPrompt("wyrQuestion",wyr));
+    $("nextLikely").addEventListener("click",()=>setPrompt("likelyQuestion",likely));
+    $("nextFinish").addEventListener("click",()=>setPrompt("finishPrompt",finish));
+    $("nextCompliment").addEventListener("click",()=>setPrompt("complimentPrompt",compliments));
+    $("nextLoveQuestion").addEventListener("click",()=>setPrompt("loveQuestion",loveQs));
 
     let board = Array(9).fill(""), turn = "X", gameOver = false;
     const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
