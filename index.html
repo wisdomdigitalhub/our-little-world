@@ -104,6 +104,28 @@
             <div class="stat"><small>Our status</small><strong>Together</strong></div>
           </div>
           <div class="section-head"><div><h2 class="serif">Wander around</h2><p>Little things to make your day sweeter.</p></div></div>
+          <div class="game-play" id="multiplayerLobby">
+            <div class="game-play-head"><div><div class="tiny muted" style="text-transform:uppercase;letter-spacing:1.5px;font-weight:700">Your private multiplayer room</div><h3 class="serif" style="margin:5px 0">The Love Lounge 💗</h3></div><span class="tiny muted" id="presenceSummary">Checking who's here…</span></div>
+            <div class="feature-grid" style="margin:15px 0">
+              <div class="saved-item"><strong>♡ You</strong><div id="youPresence" class="tiny muted">Connecting…</div></div>
+              <div class="saved-item"><strong>♡ Your person</strong><div id="partnerPresence" class="tiny muted">Waiting…</div></div>
+            </div>
+            <label for="multiplayerGameSelect">Choose your game together</label>
+            <select class="field" id="multiplayerGameSelect">
+              <option value="Truth or Dare">💋 Truth or Dare</option><option value="Would You Rather">💕 Would You Rather</option><option value="Who Is More Likely">🥰 Who Is More Likely?</option><option value="Finish the Sentence">💌 Finish the Sentence</option><option value="Compliment Challenge">🌹 Compliment Challenge</option><option value="Love Questions">💞 Love Questions</option><option value="How Well Do You Know Me?">🧠 How Well Do You Know Me?</option><option value="Never Have I Ever">🙈 Never Have I Ever</option><option value="Emoji Mystery">✨ Emoji Mystery</option><option value="Dream Date Builder">🌙 Dream Date Builder</option>
+            </select>
+            <div class="game-actions" style="margin-top:12px"><button class="btn" id="createGameRoom">Create game room ♡</button><button class="btn btn-soft" id="readyGameRoom">I'm ready!</button><button class="btn btn-soft" id="leaveGameRoom">Leave room</button></div>
+            <div class="prompt-box" id="multiplayerRoomStatus">Choose a game and create a room. Your partner can join from their own phone.</div>
+            <div id="liveGameArea" class="hidden">
+              <div class="game-play-head"><div><div class="tiny muted" id="liveRoundLabel">ROUND 1</div><h3 class="serif" id="liveGameName">Our game</h3></div><span class="tiny muted" id="liveGameState">Waiting for both…</span></div>
+              <div class="prompt-box" id="liveGamePrompt">Your question will appear here.</div>
+              <div class="tiny muted" id="liveTurnInfo">Both players can answer this round.</div>
+              <label for="liveGameAnswer">Your answer</label><textarea id="liveGameAnswer" class="field" maxlength="1200" placeholder="Type your answer here… 💗"></textarea>
+              <button class="btn" id="submitLiveAnswer" type="button">Send answer ♡</button>
+              <div class="feature-grid" style="margin-top:14px"><div class="saved-item"><strong>Your answer</strong><p id="myLiveAnswer" class="tiny muted">Not answered yet</p></div><div class="saved-item"><strong>Your person's answer</strong><p id="partnerLiveAnswer" class="tiny muted">Waiting for them…</p></div></div>
+              <button class="btn btn-soft" id="nextLiveRound" type="button" style="margin-top:12px">Next question ↗</button>
+            </div>
+          </div>
           <div class="feature-grid">
             <button class="feature-card" data-goto="chat"><span class="feature-emoji">💌</span><span><h3>Send a little message</h3><p>Drop a thought, a smile, or a reminder that you care.</p></span></button>
             <button class="feature-card" data-goto="games"><span class="feature-emoji">🎀</span><span><h3>Play together</h3><p>Challenge each other and make some memories.</p></span></button>
@@ -189,7 +211,7 @@
           <div class="section-head"><div><h2 class="serif">Our memory jar 📸</h2><p>Save the moments you want to remember forever.</p></div></div>
           <div class="panel"><form id="memoryForm"><label for="memoryTitle">Memory title</label><input class="field" id="memoryTitle" maxlength="80" placeholder="The day we couldn't stop laughing…" required><label for="memoryText">What happened?</label><textarea class="field" id="memoryText" rows="4" maxlength="3000" placeholder="Write a little story about this moment…" required></textarea><button class="btn" style="margin-top:15px" type="submit">Add to our memories ♡</button></form></div>
           <div class="item-list" id="memoriesList"></div>
-          <p class="notice">Photo uploads will be added after we choose a free image-storage solution. For now, you can save written memories here.</p>
+          <p class="notice">Your shared memories are stored in your private Firebase collection. Photo albums will be connected after your Cloudinary upload preset is configured.</p>
         </section>
         <div class="footer">Made with a little extra love · Our Little World ♡</div>
       </main>
@@ -199,7 +221,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, doc, setDoc, updateDoc, getDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // IMPORTANT: Replace every placeholder below with the values from Firebase
     // Project settings > General > Your apps > SDK setup and configuration.
@@ -219,7 +241,7 @@
 
     const $ = (id) => document.getElementById(id);
     const authScreen = $("authScreen"), appScreen = $("appScreen");
-    let auth, db, currentUser, stopChat, stopLetters, stopMemories, stopGameResponses;
+    let auth, db, currentUser, stopChat, stopLetters, stopMemories, stopGameResponses, stopPresence, stopRoom, presenceTimer;
     let activeGameName = "Our little game", activeGamePrompt = "";
     const configReady = !Object.values(firebaseConfig).some(v => String(v).includes("PASTE_"));
 
@@ -266,11 +288,12 @@
       authScreen.classList.add("hidden"); appScreen.classList.remove("hidden");
       $("welcomeUser").textContent = user.email || "Our little world";
       $("userAvatar").textContent = (user.email || "♡").charAt(0).toUpperCase();
-      startChat(); startSavedLists(); startGameResponses();
+      startChat(); startSavedLists(); startGameResponses(); startPresence(); startMultiplayerRoom();
     }
     function leaveApp() {
       currentUser = null; appScreen.classList.add("hidden"); authScreen.classList.remove("hidden");
-      if (stopChat) stopChat(); if (stopLetters) stopLetters(); if (stopMemories) stopMemories(); if (stopGameResponses) stopGameResponses();
+      if (stopChat) stopChat(); if (stopLetters) stopLetters(); if (stopMemories) stopMemories(); if (stopGameResponses) stopGameResponses(); if (stopPresence) stopPresence(); if (stopRoom) stopRoom();
+      if (presenceTimer) clearInterval(presenceTimer); presenceTimer = null;
       $("password").value = "";
     }
 
@@ -464,6 +487,89 @@
         feed.scrollTop=feed.scrollHeight;
       },err=>{$("gameAnswersFeed").textContent="Couldn't load game answers: "+err.message;});
     }
+
+    // Live presence + shared two-player game room. Firestore is the source of truth.
+    const partnerUid = () => APPROVED_UIDS.find(uid => uid !== currentUser?.uid);
+    const roomRef = () => doc(db,"coupleGameRooms","our-room");
+    const presenceRef = uid => doc(db,"couplePresence",uid);
+    function startPresence(){
+      if(stopPresence) stopPresence();
+      const publish=()=>{ if(currentUser) setDoc(presenceRef(currentUser.uid),{uid:currentUser.uid,email:currentUser.email||"Our person",lastSeen:Date.now()},{merge:true}).catch(e=>console.warn("Presence update:",e.code,e.message)); };
+      publish(); presenceTimer=setInterval(publish,25000);
+      stopPresence=onSnapshot(collection(db,"couplePresence"),snap=>{
+        const now=Date.now(); let partnerOnline=false, selfOnline=false;
+        snap.forEach(d=>{const v=d.data(),online=typeof v.lastSeen==="number"&&now-v.lastSeen<65000;if(d.id===currentUser.uid)selfOnline=online;if(d.id!==currentUser.uid&&APPROVED_UIDS.includes(d.id))partnerOnline=online;});
+        $("youPresence").textContent=selfOnline?"● Online now":"Reconnecting…";
+        $("partnerPresence").textContent=partnerOnline?"● Online now":"○ Offline — they'll appear when they open the app";
+        $("presenceSummary").textContent=partnerOnline?"You're both here — let's play!":"Waiting for your person to come online";
+      },e=>showGameError("Presence check",e));
+    }
+    function startMultiplayerRoom(){
+      if(stopRoom)stopRoom();
+      stopRoom=onSnapshot(roomRef(),snap=>{
+        const area=$("liveGameArea"),status=$("multiplayerRoomStatus");
+        if(!snap.exists()){area.classList.add("hidden");status.textContent="No active room yet. Choose a game and create one.";return;}
+        const r=snap.data();
+        if(r.status==="closed"){area.classList.add("hidden");status.textContent="The previous game has ended. Create a new room whenever you're ready. 💗";return;}
+        status.textContent=(r.createdBy===currentUser.uid?"You created":"Your person created")+" a "+(r.gameName||"game")+" room. Both players must tap I'm ready!";
+        area.classList.remove("hidden");
+        $("liveGameName").textContent=r.gameName||"Our game";
+        $("liveRoundLabel").textContent="ROUND "+(r.round||1);
+        $("liveGamePrompt").textContent=r.prompt||"Waiting for both players to get ready…";
+        const ready=Array.isArray(r.readyUids)?r.readyUids:[];
+        $("liveGameState").textContent=r.status==="playing"?"Playing together · "+ready.length+"/2 ready":"Ready players · "+ready.length+"/2";
+        const answers=r.answers||{};
+        $("myLiveAnswer").textContent=answers[currentUser.uid]||"Not answered yet";
+        $("partnerLiveAnswer").textContent=answers[partnerUid()]||"Waiting for them…";
+        $("liveTurnInfo").textContent=Object.keys(answers).length===2?"Both answers are in! You can move to the next round.":"Both of you can type an answer for this question.";
+        $("nextLiveRound").disabled=!(answers[currentUser.uid]&&answers[PARTNER_UID]);
+        $("submitLiveAnswer").disabled=r.status!=="playing";
+      },e=>showGameError("Live game room",e));
+    }
+    function showGameError(where,e){
+      console.error(where,e);
+      const detail=e?.code==="permission-denied"?"Firebase denied this request. Confirm that the latest rules were published to project our-little-world-231 and that this account UID is approved.":(e?.message||"Please check your internet connection.");
+      $("multiplayerRoomStatus").textContent=where+": "+detail;
+    }
+    const generatedPrompts={
+      "Truth or Dare":["What is a tiny moment with me that you replay in your mind?","What is something kind you have wanted to tell me?","Describe your perfect day together.","Give me a creative compliment in a sentence.","Invent a cute nickname for me and explain it."],
+      "Would You Rather":["Would you rather plan a surprise or receive one?","Would you rather revisit a favourite memory or create a new one today?","Would you rather have a long walk or a cosy movie night?"],
+      "Who Is More Likely":["Who is more likely to laugh at the wrong moment?","Who is more likely to remember a tiny detail?","Who is more likely to plan a spontaneous adventure?"],
+      "Finish the Sentence":["I feel appreciated when you…","One day I hope we…","A little thing that always makes me smile is…"],
+      "Compliment Challenge":["Describe a quality you admire in your person.","Give a compliment that is specific and sincere.","Tell them one way they make an ordinary day better."],
+      "Love Questions":["What is one new thing you would love to learn together?","What makes a conversation feel special to you?","What is a memory you hope we make this year?"],
+      "How Well Do You Know Me?":["What is my ideal way to relax after a busy day?","What kind of surprise would make me smile?","What is one thing I could talk about for hours?"],
+      "Never Have I Ever":["Never have I ever smiled at my phone because of your message.","Never have I ever reread a sweet message.","Never have I ever imagined a fun day we'd spend together."],
+      "Emoji Mystery":["Describe our story using exactly five emojis.","Send three emojis that describe your mood right now.","Create an emoji clue for a favourite memory."],
+      "Dream Date Builder":["Choose the place, food and soundtrack for our dream date.","Plan a low-budget date that would still feel unforgettable.","Describe a perfect rainy-day date together."]
+    };
+    const promptTemplates=["Tell me about a time when {thing}.","What would you choose if we could {thing}?","Describe how we could {thing}.","What is your favourite part of {thing}?","Create a fun idea involving {thing}."];
+    const promptThings=["make a new tradition","celebrate a little victory","spend a free afternoon","make each other laugh","explore somewhere new","create a shared playlist","turn an ordinary day special","remember our favourite moments","learn something together","plan a surprise"];
+    function makeNextPrompt(game,previous=""){
+      const bank=generatedPrompts[game]||generatedPrompts["Love Questions"];
+      let p,attempt=0; do {p=Math.random()<.72?bank[Math.floor(Math.random()*bank.length)]:promptTemplates[Math.floor(Math.random()*promptTemplates.length)].replace("{thing}",promptThings[Math.floor(Math.random()*promptThings.length)]);attempt++;}while(p===previous&&attempt<8);
+      return p;
+    }
+    $("createGameRoom").addEventListener("click",async()=>{
+      if(!currentUser)return;
+      const gameName=$("multiplayerGameSelect").value;
+      try{await setDoc(roomRef(),{gameName,createdBy:currentUser.uid,status:"waiting",readyUids:[currentUser.uid],round:1,prompt:makeNextPrompt(gameName),answers:{},updatedAt:serverTimestamp()});$("multiplayerRoomStatus").textContent="Room created! Ask your person to open Our Little World and tap I'm ready. 💗";}
+      catch(e){showGameError("Create room",e);}
+    });
+    $("readyGameRoom").addEventListener("click",async()=>{
+      try{const s=await getDoc(roomRef());if(!s.exists())throw new Error("There isn't an active room yet.");const r=s.data();const ready=[...new Set([...(r.readyUids||[]),currentUser.uid])];await updateDoc(roomRef(),{readyUids:ready,status:APPROVED_UIDS.every(uid=>ready.includes(uid))?"playing":"waiting",updatedAt:serverTimestamp()});}
+      catch(e){showGameError("Ready status",e);}
+    });
+    $("submitLiveAnswer").addEventListener("click",async()=>{
+      const answer=$("liveGameAnswer").value.trim();if(!answer)return alert("Write your answer first. 💗");
+      try{const s=await getDoc(roomRef());if(!s.exists()||s.data().status!=="playing")throw new Error("The game isn't active yet. Both players must be ready.");await updateDoc(roomRef(),{["answers."+currentUser.uid]:answer,updatedAt:serverTimestamp()});$("liveGameAnswer").value="";}
+      catch(e){showGameError("Submit answer",e);}
+    });
+    $("nextLiveRound").addEventListener("click",async()=>{
+      try{const s=await getDoc(roomRef());if(!s.exists())return;const r=s.data();if(!r.answers?.[APPROVED_UIDS[0]]||!r.answers?.[APPROVED_UIDS[1]])throw new Error("Both players must answer before the next round.");await updateDoc(roomRef(),{round:(r.round||1)+1,prompt:makeNextPrompt(r.gameName,r.prompt),answers:{},updatedAt:serverTimestamp()});}
+      catch(e){showGameError("Next round",e);}
+    });
+    $("leaveGameRoom").addEventListener("click",async()=>{try{await updateDoc(roomRef(),{status:"closed",updatedAt:serverTimestamp()});}catch(e){showGameError("Close room",e);}});
 
     let board = Array(9).fill(""), turn = "X", gameOver = false;
     const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
