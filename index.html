@@ -1088,47 +1088,93 @@
     const PUSH_WORKER_URL = "https://our-little-world-push.wisdomebubedaniel2009.workers.dev";
     let toastTimer = null;
     function showToast(message){const el=$("olwToast");if(!el)return;el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),6500);}
-    function updateNotifyUI(message){if($("notificationStatus"))$("notificationStatus").textContent=message;if(notifyButton){notifyButton.textContent=message.toLowerCase().includes("enabled")?"Notifications enabled ✓":"Enable notifications";notifyButton.setAttribute("aria-label",message);}}
+    function updateNotifyUI(message){
+      const status=$("notificationStatus");
+      if(status){status.textContent=message;status.title=message;status.style.whiteSpace="normal";status.style.maxWidth="260px";status.style.overflowWrap="anywhere";}
+      if(notifyButton){notifyButton.textContent=message.toLowerCase().includes("enabled")?"Notifications enabled ✓":"Enable notifications";notifyButton.setAttribute("aria-label",message);}
+    }
     function getDeviceId(){let id=localStorage.getItem("olw-push-device-id");if(!id){id=(crypto.randomUUID?crypto.randomUUID():"device-"+Date.now()+"-"+Math.random().toString(36).slice(2));localStorage.setItem("olw-push-device-id",id);}return id;}
     async function getAppServiceWorker(){
-      if(!window.isSecureContext)throw new Error("Notifications require the secure HTTPS website. Open https://wisdomdigitalhub.github.io/our-little-world/ in Chrome.");
-      if(!("serviceWorker" in navigator))throw new Error("This browser does not support service workers. Open the app in the latest Google Chrome.");
+      const stage="service worker";
+      if(!window.isSecureContext)throw new Error("HTTPS_REQUIRED: Open the HTTPS Our Little World website, not a downloaded HTML file.");
+      if(!("serviceWorker" in navigator))throw new Error("SERVICE_WORKER_UNSUPPORTED: This browser does not support service workers. Use current Google Chrome.");
       const appBase=new URL("./",location.href);
-      pwaRegistration=await navigator.serviceWorker.register(new URL("sw.js",appBase).href,{scope:appBase.pathname,updateViaCache:"none"});
+      const workerUrl=new URL("sw.js",appBase).href;
+      try {
+        pwaRegistration=await navigator.serviceWorker.register(workerUrl,{scope:appBase.pathname,updateViaCache:"none"});
+      } catch(error) {
+        throw new Error("SERVICE_WORKER_REGISTER_FAILED: Could not register "+workerUrl+". "+(error.message||error));
+      }
       await pwaRegistration.update().catch(()=>{});
-      const installingWorker=pwaRegistration.installing;
-      if(installingWorker) await new Promise((resolve,reject)=>{
-        const finish=()=>{if(installingWorker.state==="activated")resolve();else if(installingWorker.state==="redundant")reject(new Error("The app service worker failed to activate. Check that sw.js is uploaded in the repository root."));};
-        installingWorker.addEventListener("statechange",finish);finish();
-      });
-      await navigator.serviceWorker.ready;
-      // Remove the old nested Firebase worker used by earlier versions; the root worker now handles both jobs.
+      const waitForActivation=async()=>{
+        if(pwaRegistration.active)return pwaRegistration;
+        const worker=pwaRegistration.installing||pwaRegistration.waiting;
+        if(worker){
+          await Promise.race([
+            new Promise((resolve,reject)=>{
+              const check=()=>{
+                if(pwaRegistration.active){cleanup();resolve();}
+                else if(worker.state==="redundant"){cleanup();reject(new Error("The service worker became redundant."));}
+              };
+              const cleanup=()=>worker.removeEventListener("statechange",check);
+              worker.addEventListener("statechange",check);check();
+            }),
+            new Promise((_,reject)=>setTimeout(()=>reject(new Error("Timed out waiting for sw.js to activate.")),15000))
+          ]);
+        }
+        return pwaRegistration;
+      };
+      try { await waitForActivation(); }
+      catch(error) { throw new Error("SERVICE_WORKER_NOT_ACTIVE: "+(error.message||error)+" Check that /our-little-world/sw.js loads successfully and that its icon files exist."); }
       const legacyScope=new URL("fcm/",appBase).pathname;
       const legacyRegistration=await navigator.serviceWorker.getRegistration(legacyScope).catch(()=>null);
       if(legacyRegistration && legacyRegistration.scope!==pwaRegistration.scope) await legacyRegistration.unregister().catch(()=>{});
-      if(!pwaRegistration.active)throw new Error("The app service worker is not active yet. Close other Our Little World tabs, refresh the page, and try again.");
+      if(!pwaRegistration.active)throw new Error("SERVICE_WORKER_NOT_ACTIVE: Close other Our Little World tabs, reload, and retry.");
       return pwaRegistration;
     }
     async function registerPushToken(){
-      if(!currentUser)throw new Error("Sign in to Our Little World before enabling notifications.");
-      if(!window.isSecureContext)throw new Error("Open the HTTPS website, not a downloaded HTML file.");
-      if(!("Notification" in window))throw new Error("This browser does not support web notifications. Use Google Chrome on Android.");
-      if(Notification.permission!=="granted")throw new Error(Notification.permission==="denied"?"Notifications are blocked for this website. Change the site permission to Allow in Chrome settings, then reload Our Little World.":"Notification permission has not been granted. Tap Enable notifications and choose Allow.");
-      if(!FCM_VAPID_PUBLIC_KEY||FCM_VAPID_PUBLIC_KEY.startsWith("PASTE_"))throw new Error("The Firebase Web Push public key is missing from index.html.");
-      const serviceWorkerRegistration=await getAppServiceWorker();
-      const {getMessaging,getToken,isSupported,onMessage}=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js");
-      if(!(await isSupported()))throw new Error("Firebase Messaging is not supported in this browser context. Open the site directly in Chrome, not inside another app.");
-      messaging=getMessaging();
-      const token=await getToken(messaging,{vapidKey:FCM_VAPID_PUBLIC_KEY,serviceWorkerRegistration});
-      if(!token)throw new Error("Firebase did not issue a device token. Check Firebase Console → Project settings → Cloud Messaging → Web Push certificates and confirm this VAPID key belongs to our-little-world-231.");
-      fcmToken=token;
-      try{
-        await setDoc(doc(db,"notificationTokens",currentUser.uid,"devices",getDeviceId()),{token,uid:currentUser.uid,platform:navigator.userAgent,updatedAt:serverTimestamp()},{merge:true});
-      }catch(error){throw new Error("Firebase could not save this device's notification token. Check Firestore rules for notificationTokens/{uid}/devices. Details: "+(error.message||error));}
-      if(!window.olwFcmListenerStarted){window.olwFcmListenerStarted=true;onMessage(messaging,payload=>{const title=payload.data?.title||payload.notification?.title||"Our Little World 💗",body=payload.data?.body||payload.notification?.body||"Your person shared something with you.";showToast(title+" — "+body);if(document.hidden&&Notification.permission==="granted")serviceWorkerRegistration.showNotification(title,{body,icon:"./icons/icon-192.png",badge:"./icons/icon-192.png",data:{url:"/our-little-world/"},tag:payload.data?.eventId||"olw-live"}).catch(error=>console.warn("Foreground notification display:",error));});}
-      updateNotifyUI("Notifications enabled");
-      await serviceWorkerRegistration.showNotification("Our Little World 💗",{body:"This device is registered and ready to receive your partner's alerts.",icon:"./icons/icon-192.png",badge:"./icons/icon-192.png",tag:"olw-push-test",data:{url:"/our-little-world/"}});
-      return token;
+      let stage="account check";
+      try {
+        if(!currentUser)throw new Error("Sign in to Our Little World before enabling notifications.");
+        stage="browser capability check";
+        if(!window.isSecureContext)throw new Error("HTTPS_REQUIRED: Open the HTTPS website, not a downloaded HTML file.");
+        if(!("Notification" in window))throw new Error("NOTIFICATIONS_UNSUPPORTED: This browser does not support web notifications. Use Google Chrome on Android.");
+        if(Notification.permission!=="granted")throw new Error(Notification.permission==="denied"?"PERMISSION_DENIED: Notifications are blocked for this website. Change the site permission to Allow, then reload.":"PERMISSION_NOT_GRANTED: Tap Enable notifications and choose Allow.");
+        if(!FCM_VAPID_PUBLIC_KEY||FCM_VAPID_PUBLIC_KEY.startsWith("PASTE_"))throw new Error("VAPID_KEY_MISSING: The Firebase Web Push public key is missing from index.html.");
+        stage="service worker registration";
+        const serviceWorkerRegistration=await getAppServiceWorker();
+        stage="Firebase Messaging module loading";
+        let firebaseMessaging;
+        try { firebaseMessaging=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js"); }
+        catch(error){throw new Error("FIREBASE_MESSAGING_IMPORT_FAILED: "+(error.message||error));}
+        stage="Firebase Messaging support check";
+        if(!(await firebaseMessaging.isSupported()))throw new Error("FIREBASE_MESSAGING_UNSUPPORTED: This browser context lacks a required Push API, service worker, or IndexedDB feature. Open the app directly in updated Chrome.");
+        stage="Firebase messaging initialization";
+        messaging=firebaseMessaging.getMessaging();
+        stage="FCM device-token generation";
+        let token;
+        try {
+          token=await Promise.race([
+            firebaseMessaging.getToken(messaging,{vapidKey:FCM_VAPID_PUBLIC_KEY,serviceWorkerRegistration}),
+            new Promise((_,reject)=>setTimeout(()=>reject(new Error("Timed out while Firebase requested a push token.")),25000))
+          ]);
+        } catch(error){throw new Error("FCM_TOKEN_FAILED: "+(error.code?error.code+" — ":"")+(error.message||error)+" Verify that the VAPID public key belongs to Firebase project our-little-world-231 and that Firebase Cloud Messaging API is enabled.");}
+        if(!token)throw new Error("FCM_TOKEN_EMPTY: Firebase did not issue a device token. Verify the project's Web Push certificate and FCM API.");
+        fcmToken=token;
+        stage="saving device token to Firestore";
+        try{
+          await setDoc(doc(db,"notificationTokens",currentUser.uid,"devices",getDeviceId()),{token,uid:currentUser.uid,platform:navigator.userAgent,updatedAt:serverTimestamp()},{merge:true});
+        }catch(error){throw new Error("FIRESTORE_TOKEN_SAVE_FAILED: "+(error.code?error.code+" — ":"")+(error.message||error)+" Check Firestore rules for notificationTokens/{uid}/devices.");}
+        stage="foreground message listener";
+        if(!window.olwFcmListenerStarted){window.olwFcmListenerStarted=true;firebaseMessaging.onMessage(messaging,payload=>{const title=payload.data?.title||payload.notification?.title||"Our Little World 💗",body=payload.data?.body||payload.notification?.body||"Your person shared something with you.";showToast(title+" — "+body);if(document.hidden&&Notification.permission==="granted")serviceWorkerRegistration.showNotification(title,{body,icon:"./icons/icon-192.png",badge:"./icons/icon-192.png",data:{url:"/our-little-world/"},tag:payload.data?.eventId||"olw-live"}).catch(error=>console.warn("Foreground notification display:",error));});}
+        stage="local notification test";
+        await serviceWorkerRegistration.showNotification("Our Little World 💗",{body:"This device is registered and ready to receive your partner's alerts.",icon:"./icons/icon-192.png",badge:"./icons/icon-192.png",tag:"olw-push-test",data:{url:"/our-little-world/"}});
+        updateNotifyUI("Notifications enabled");
+        return token;
+      } catch(error) {
+        error.message="["+stage.toUpperCase()+"] "+(error.message||String(error));
+        throw error;
+      }
     }
     async function enableNotificationsFromTap(){
       if(!currentUser){showToast("Sign in first, then enable notifications.");return;}
@@ -1143,7 +1189,12 @@
         updateNotifyUI("Setting up this device…");
         await registerPushToken();
         showToast("Notifications are enabled on this device 💗");
-      }catch(error){console.error("Our Little World notification setup failed:",error);updateNotifyUI("Notification setup failed — tap to retry");showToast(error.message||"Could not enable notifications. Check the browser settings and try again.");}
+      }catch(error){
+        console.error("Our Little World notification setup failed:",error);
+        const detail=(error&&error.message)?error.message:"Unknown notification setup error. Check the browser console.";
+        updateNotifyUI("FAILED — "+detail);
+        showToast(detail);
+      }
     }
     notifyButton?.addEventListener("click",enableNotificationsFromTap);
     function refreshNotificationButton(){if(!notifyButton)return;if(!("Notification" in window)){updateNotifyUI("Notifications unsupported");return;}if(Notification.permission==="denied")updateNotifyUI("Blocked in browser settings");else if(Notification.permission==="granted"&&fcmToken)updateNotifyUI("Notifications enabled");else updateNotifyUI("Notifications not enabled");}
