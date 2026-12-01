@@ -1,15 +1,20 @@
 {
+  "id": "./",
   "name": "Our Little World",
-  "short_name": "Little World",
-  "description": "A private romantic digital world for two",
-  "start_url": "./",
+  "short_name": "Our World",
+  "description": "A private, romantic digital world made for two.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
   "background_color": "#fffaf4",
   "theme_color": "#fff3f5",
-  "orientation": "portrait",
+  "prefer_related_applications": false,
+  "categories": ["lifestyle", "social"],
   "icons": [
-    {"src":"./icons/icon-192.png","sizes":"192x192","type":"image/png"},
-    {"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png"}
+    {"src":"./icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"./icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
   ]
 }

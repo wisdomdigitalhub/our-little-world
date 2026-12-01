@@ -517,7 +517,7 @@
     $("chatForm").addEventListener("submit", async e => {
       e.preventDefault(); const input=$("chatInput"),text=input.value.trim(),file=$("chatImageInput").files?.[0];if((!text&&!file)||!currentUser)return;
       $("sendButton").disabled=true;$("chatImageStatus").textContent=file?"Uploading your photo…":"Sending…";
-      try {let image=null;if(file)image=await uploadToCloudinary(file,"our-little-world/chat");await addDoc(collection(db,"rooms","our-room","messages"),{text, imageUrl:image?.url||null,uid:currentUser.uid,senderName:currentUser.email,replyText:replyTarget?.text||null,readBy:{[currentUser.uid]:true},createdAt:serverTimestamp()});notifyPartnerPush("A message from your person 💗",text||(image?.url?"Sent you a photo 💗":"Sent you something sweet 💗"),"message");input.value="";$("chatImageInput").value="";replyTarget=null;$("replyingToBar").classList.add("hidden");$("chatImageStatus").textContent="";
+      try {let image=null;if(file)image=await uploadToCloudinary(file,"our-little-world/chat");await addDoc(collection(db,"rooms","our-room","messages"),{text, imageUrl:image?.url||null,uid:currentUser.uid,senderName:currentUser.email,replyText:replyTarget?.text||null,readBy:{[currentUser.uid]:true},createdAt:serverTimestamp()});notifyPartnerPush("A message from your person 💗","Your person sent you a message. Tap to read it 💗","message");input.value="";$("chatImageInput").value="";replyTarget=null;$("replyingToBar").classList.add("hidden");$("chatImageStatus").textContent="";
       } catch(err){alert("Message could not be sent: "+err.message);$("chatImageStatus").textContent=err.message;} finally{$("sendButton").disabled=false;input.focus();}
     });
 
@@ -808,6 +808,7 @@
           const first=APPROVED_UIDS[0];
           tx.set(roomRef(),{gameName,createdBy:currentUser.uid,status:"waiting",readyUids:[currentUser.uid],round:1,prompt:gameName==="Tic-Tac-Toe"?"Take turns on the shared board. First to get three in a row wins!":makeNextPrompt(gameName),answers:{},scores:{[APPROVED_UIDS[0]]:0,[APPROVED_UIDS[1]]:0},reactions:{},tttBoard:Array(9).fill(""),tttTurn:first,tttWinner:null,tttDraw:false,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
         });
+        notifyPartnerPush("Your person opened a game 🎮",gameName+" is ready to play together.","game-created");
         $("multiplayerRoomStatus").textContent="Your room is open! Your person can tap I'm ready on their phone. 💗";
       }catch(e){showGameError("Create room",e);}
     }
@@ -820,6 +821,7 @@
           const r=snap.data(),ready=[...new Set([...(r.readyUids||[]),currentUser.uid])];
           tx.update(roomRef(),{readyUids:ready,status:APPROVED_UIDS.every(uid=>ready.includes(uid))?"playing":"waiting",updatedAt:serverTimestamp()});
         });
+        notifyPartnerPush("Your person joined the game 💗","They're ready to play with you.","game-ready");
       }catch(e){showGameError("Join game",e);}
     });
     $("submitLiveAnswer").addEventListener("click",async()=>{
@@ -834,6 +836,7 @@
           tx.update(roomRef(),{answers,scores,updatedAt:serverTimestamp()});
         });
         $("liveGameAnswer").value="";
+        notifyPartnerPush("Your person answered the game 💬","They've submitted their answer. Open the game to see it.","game-answer");
       }catch(e){showGameError("Submit answer",e);}
     });
     async function playLiveTicTacToe(index){
@@ -848,10 +851,11 @@
           if(win)scores[currentUser.uid]=(scores[currentUser.uid]||0)+3;
           tx.update(roomRef(),{tttBoard:board,tttTurn:partnerUid(),tttWinner:win?currentUser.uid:null,tttDraw:draw,scores,updatedAt:serverTimestamp()});
         });
+        notifyPartnerPush("Your person made a move ❎","It's your turn in Tic-Tac-Toe.","game-move");
       }catch(e){showGameError("Tic-Tac-Toe",e);}
     }
     document.querySelectorAll("[data-live-reaction]").forEach(b=>b.addEventListener("click",async()=>{
-      try{await updateDoc(roomRef(),{["reactions."+currentUser.uid]:b.dataset.liveReaction,updatedAt:serverTimestamp()});}
+      try{await updateDoc(roomRef(),{["reactions."+currentUser.uid]:b.dataset.liveReaction,updatedAt:serverTimestamp()});notifyPartnerPush("A little reaction 💗","Your person sent you a reaction in your game.","game-reaction");}
       catch(e){showGameError("Send reaction",e);}
     }));
     $("nextLiveRound").addEventListener("click",async()=>{
@@ -868,11 +872,12 @@
             tx.update(roomRef(),{round:nextRound,prompt:makeNextPrompt(r.gameName,r.prompt),answers:{},reactions:{},updatedAt:serverTimestamp()});
           }
         });
+        notifyPartnerPush("Next game round 🎮","Your person moved the game to the next round.","game-round");
       }catch(e){showGameError("Next round",e);}
     });
     $("leaveGameRoom").addEventListener("click",async()=>{
       if(!confirm("End this shared game for both of you?"))return;
-      try{await updateDoc(roomRef(),{status:"closed",endedBy:currentUser.uid,updatedAt:serverTimestamp()});}
+      try{await updateDoc(roomRef(),{status:"closed",endedBy:currentUser.uid,updatedAt:serverTimestamp()});notifyPartnerPush("Your person ended the game 💗","Your shared game room has been closed.","game-ended");}
       catch(e){showGameError("End game",e);}
     });
 
@@ -1079,8 +1084,8 @@
     // Installable app + Firebase Cloud Messaging (FCM) push notifications.
     let deferredInstallPrompt = null, pwaRegistration = null, messaging = null, fcmToken = null;
     const installButton = $("olwInstallButton"), installButtonAuth = $("olwInstallButtonAuth"), notifyButton = $("olwNotifyButton");
-    const FCM_VAPID_PUBLIC_KEY = "PASTE_YOUR_FIREBASE_WEB_PUSH_VAPID_PUBLIC_KEY_HERE";
-    const PUSH_WORKER_URL = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+    const FCM_VAPID_PUBLIC_KEY = "BFwDl040xO6uQw617n5y26w3kfqI4n2J8e0lqahJptiqI7rmXw8jUMfHF9ppPpNPLNzzY20srEJekClUhmvNogU";
+    const PUSH_WORKER_URL = "https://our-little-world-push.wisdomebubedaniel2009.workers.dev";
     let toastTimer = null;
     function showToast(message){const el=$("olwToast");if(!el)return;el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),4200);}
     function setInstallButtonState(state){
@@ -1096,6 +1101,7 @@
     if(isAppInstalled())setInstallButtonState("installed");
     window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;setInstallButtonState("ready");});
     window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;setInstallButtonState("installed");showToast("Our Little World has been installed on this device 💗");});
+    window.matchMedia?.("(display-mode: standalone)").addEventListener?.("change",event=>{if(event.matches)setInstallButtonState("installed");});
     async function handleInstallClick(){
       if(isAppInstalled()){setInstallButtonState("installed");showToast("Our Little World is already installed on this device 💗");return;}
       if(!deferredInstallPrompt){showToast("The install option is not available in this browser yet. Please try again in a supported browser.");return;}
@@ -1105,9 +1111,9 @@
         await promptEvent.prompt();
         const choice=await promptEvent.userChoice;
         if(choice?.outcome==="accepted")showToast("Installation started. Finish the confirmation shown by your device 💗");
-        else{setInstallButtonState("ready");showToast("Installation was cancelled. You can try again whenever you're ready.");}
+        else{setInstallButtonState("ready");showToast("Installation was cancelled. Reload the page if you want to try again.");}
       }catch(error){console.warn("PWA install prompt:",error);setInstallButtonState("ready");showToast("The app installer could not open. Please try again.");}
-      finally{[installButton,installButtonAuth].forEach(button=>{if(button)button.disabled=false;});}
+      finally{const installed=isAppInstalled();[installButton,installButtonAuth].forEach(button=>{if(button)button.disabled=installed;});}
     }
     installButton?.addEventListener("click",handleInstallClick);
     installButtonAuth?.addEventListener("click",handleInstallClick);
@@ -1147,7 +1153,9 @@
         const targetUid=partnerUid();if(!targetUid)return;
         const idToken=await currentUser.getIdToken();
         const response=await fetch(PUSH_WORKER_URL.replace(/\/$/,"")+"/notify",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},body:JSON.stringify({toUid:targetUid,title:String(title).slice(0,90),body:String(body).slice(0,220),eventType,eventId:crypto.randomUUID?crypto.randomUUID():String(Date.now()),url:"../"})});
-        if(!response.ok){const msg=await response.text();throw new Error("Push server: "+msg.slice(0,180));}
+        const result=await response.json().catch(()=>({}));
+        if(!response.ok)throw new Error("Push server: "+(result.error||response.statusText));
+        if(!result.sent)console.info("Our Little World push was accepted but no partner device received it yet:",result.message||"Enable notifications on the partner's device.");
       }catch(error){console.warn("Partner push notification was not sent:",error);}
     }
     // Register app-shell service worker; never cache Firebase/auth/private API responses.
