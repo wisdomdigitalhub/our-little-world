@@ -51,13 +51,16 @@
     .game-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 28px rgba(160,91,113,.06)}.game-card h3{font:600 1.25rem "Playfair Display",serif;margin:0 0 8px}.game-card p{color:var(--muted);line-height:1.65;min-height:54px}.game-actions{display:flex;gap:8px;flex-wrap:wrap}.game-actions .btn{padding:10px 14px;font-size:.86rem}.btn-soft{background:#fff0f4;color:var(--pink-dark);box-shadow:none;border:1px solid var(--line)}.prompt-box{background:#fff5f7;border:1px dashed #edbdcb;border-radius:15px;padding:15px;color:#76505e;font-weight:600;line-height:1.6;margin:12px 0;min-height:74px}
     .game-play{margin-top:18px;background:linear-gradient(135deg,#fff 0%,#fff1f5 100%);border:1px solid #f0d5df;border-radius:22px;padding:20px;box-shadow:var(--shadow)}.live-scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.live-score{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px}.live-score strong{display:block;color:var(--pink-dark);font:600 1.5rem "Playfair Display",serif}.reaction-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.reaction-row button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px}.reaction-row button:active{transform:scale(.96)}.live-ttt-board{display:grid;grid-template-columns:repeat(3,minmax(70px,100px));gap:9px;justify-content:center;margin:18px auto}.live-ttt-cell{height:86px;border:1px solid #edc5d1;border-radius:17px;background:#fff;font-size:2rem;color:var(--pink-dark);font-family:"Playfair Display",serif;box-shadow:0 4px 12px #9b607010}.live-ttt-cell:disabled{opacity:1;cursor:default}.live-ttt-cell:empty{background:#fff7f9}.online-pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#63bd82;box-shadow:0 0 0 5px #63bd8220;margin-right:6px}.game-play-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.game-play textarea{width:100%;min-height:105px;resize:vertical;border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff;color:var(--ink);outline:none;margin:12px 0}.game-play textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f9e2e9}.game-feed{display:grid;gap:10px;margin-top:16px;max-height:440px;overflow:auto}.game-answer{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 15px}.game-answer.mine{background:#fff0f4}.game-answer strong{font-size:.82rem;color:var(--pink-dark)}.game-answer p{margin:7px 0;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.game-answer small{color:var(--muted);font-size:.72rem}.quick-replies{display:flex;gap:8px;flex-wrap:wrap}.quick-replies button{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 12px}.footer{text-align:center;color:#b39ba4;font-size:.78rem;padding:24px}
 
-    /* WhatsApp-inspired immersive call stage */
-    #activeCallPanel.call-active{position:fixed;inset:0;z-index:9998;background:#100d13;color:#fff;margin:0!important;padding:0;display:flex;flex-direction:column;overflow:auto}
-    .call-stage{position:relative;flex:1;min-height:48vh;background:#17121a;display:grid;place-items:center;overflow:hidden}
-    .call-video-grid{position:absolute;inset:0;display:block;margin:0;background:#17121a}
-    .call-video-grid video{display:block;object-fit:cover;background:#241b25}
-    #remoteCallVideo{width:100%;height:100%;min-height:48vh;max-height:none;object-fit:cover;border-radius:0;aspect-ratio:auto}
-    #localCallVideo{position:absolute;right:16px;top:16px;width:clamp(104px,25vw,190px);height:clamp(145px,30vh,245px);min-height:0;max-height:none;aspect-ratio:3/4;object-fit:cover;border:2px solid #ffffffb8;border-radius:20px;box-shadow:0 8px 28px #0008;z-index:2}
+    /* WhatsApp-inspired immersive, tappable picture-in-picture call stage */
+    #activeCallPanel.call-active{position:fixed;inset:0;width:100vw;height:100dvh;min-height:100vh;z-index:9998;background:#100d13;color:#fff;margin:0!important;padding:0;display:flex;flex-direction:column;overflow:hidden}
+    .call-stage{position:relative;flex:1 1 auto;min-height:0;width:100%;background:#09080b;display:block;overflow:hidden}
+    .call-video-grid{position:absolute;inset:0;width:100%;height:100%;display:block;margin:0;background:#09080b;overflow:hidden}
+    .call-video-grid video{display:block;object-fit:cover;background:#17121a;cursor:pointer;transition:all .22s ease;touch-action:manipulation}
+    #remoteCallVideo{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;border-radius:0;aspect-ratio:auto;z-index:1}
+    #localCallVideo{position:absolute;right:16px;top:16px;width:clamp(112px,22vw,210px);height:clamp(150px,30vh,280px);min-height:0;max-height:none;aspect-ratio:3/4;object-fit:cover;border:2px solid #ffffffd9;border-radius:18px;box-shadow:0 8px 28px #0009;z-index:3;background:#302631}
+    /* Tap either camera preview to bring it forward; the other video becomes the floating preview. */
+    .call-video-grid.focus-local #localCallVideo{inset:0;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;z-index:1}
+    .call-video-grid.focus-local #remoteCallVideo{inset:auto;left:auto;right:16px;top:16px;width:clamp(112px,22vw,210px);height:clamp(150px,30vh,280px);min-height:0;max-height:none;aspect-ratio:3/4;border:2px solid #ffffffd9;border-radius:18px;box-shadow:0 8px 28px #0009;z-index:3}
     .call-topbar{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;background:linear-gradient(#0009,transparent);color:white}
     .call-bottom{position:relative;z-index:3;padding:12px 16px max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#100d13 22%);display:grid;gap:12px}
     .call-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
@@ -71,7 +74,7 @@
     .call-filter-panel input[type=range]{padding:0}
     .call-filter-toggle{justify-self:center;border:1px solid #ffffff35;background:#ffffff16;color:#fff;border-radius:999px;padding:8px 15px}
     #callFilterPanel[hidden]{display:none}
-    @media(max-width:600px){.call-stage{min-height:55vh}.call-topbar{padding:12px}.call-bottom{padding-left:10px;padding-right:10px}.call-filter-row{grid-template-columns:repeat(2,minmax(0,1fr))}.call-controls{gap:7px}.call-controls .btn{min-width:0;flex:1;padding:12px 9px;font-size:.78rem}#localCallVideo{right:10px;top:10px;width:112px;height:155px}}
+    @media(max-width:600px){.call-stage{min-height:55vh}.call-topbar{padding:12px}.call-bottom{padding-left:10px;padding-right:10px}.call-filter-row{grid-template-columns:repeat(2,minmax(0,1fr))}.call-controls{gap:7px}.call-controls .btn{min-width:0;flex:1;padding:12px 9px;font-size:.78rem}#localCallVideo{right:10px;top:10px;width:112px;height:155px}.call-video-grid.focus-local #remoteCallVideo{right:10px;top:10px;width:112px;height:155px}}
 
 
     .filter-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,220px);gap:9px;margin:10px 0 12px;align-items:center}
@@ -105,42 +108,9 @@
     .feature-grid{align-items:start}.field{max-width:100%}.nav-btn{white-space:normal}
     .online-pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#54b88b;margin-right:6px}
     @media(max-width:800px){.app-layout{grid-template-columns:1fr}.sidebar{display:flex;overflow-x:auto;position:sticky;top:0;z-index:10;padding:8px;gap:6px}.sidebar .side-label{display:none}.nav-btn{white-space:nowrap;flex:0 0 auto}.content{padding:14px 0}.section .panel{padding:14px}}
-
-    /* Our Little World: Messenger-inspired conversation and gentle love rain */
-    .love-rain{position:fixed;inset:0;z-index:18;overflow:hidden;pointer-events:none;contain:strict}
-    .love-rain span{position:absolute;top:-12vh;left:var(--x);font-size:var(--size);opacity:0;filter:drop-shadow(0 4px 7px rgba(190,91,126,.13));animation:loveFall var(--duration) linear var(--delay) infinite;will-change:transform,opacity}
-    @keyframes loveFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}10%{opacity:.58}82%{opacity:.48}100%{transform:translate3d(var(--drift),112vh,0) rotate(340deg);opacity:0}}
-    .chat-panel{height:min(78vh,850px);min-height:620px;border-radius:22px;box-shadow:0 18px 55px rgba(160,91,113,.12);background:#fff;position:relative}
-    .chat-head{min-height:76px;padding:14px 20px;background:linear-gradient(110deg,#fff 0%,#fff7fa 100%);position:relative}
-    .chat-head .avatar{width:46px;height:46px;border:2px solid #fff;box-shadow:0 0 0 2px #f5d2de;font-size:1.2rem}
-    .chat-head strong{font:600 1.12rem "Playfair Display",serif;color:#593846}
-    .chat-head .tiny{margin-top:3px}
-    .chat-head:after{content:"♡";margin-left:auto;color:#e6a0b4;font-size:1.6rem;opacity:.8}
-    .chat-panel .filter-bar{padding:12px 16px 10px;margin:0;background:#fff;border-bottom:1px solid #f7e9ed}
-    .chat-panel .filter-bar .field{border-radius:999px;background:#fff9fb;padding:11px 15px}
-    .chat-messages{padding:24px clamp(14px,4vw,42px);background:radial-gradient(ellipse at 15% 0%,#fff0f5 0,transparent 36%),linear-gradient(180deg,#fffafb 0%,#fff7f9 100%);scroll-behavior:smooth;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#edc4d1 transparent}
-    .bubble-row{align-items:flex-end;gap:9px;margin:15px 0;animation:messageArrive .28s ease both}
-    @keyframes messageArrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-    .message-avatar{width:29px;height:29px;flex:0 0 29px;border-radius:50%;display:grid;place-items:center;background:#f8dce5;color:#a64e6b;font-size:.82rem;box-shadow:0 2px 8px #9b607014}
-    .bubble{max-width:min(74%,520px);padding:12px 16px;border-radius:19px 19px 19px 6px;background:#fff;border:1px solid #f2e3e8;box-shadow:0 5px 16px rgba(125,73,91,.07);line-height:1.55;font-size:.92rem}
-    .mine .bubble{border-radius:19px 19px 6px 19px;background:linear-gradient(135deg,#f9dfe7,#f7d5e0);border-color:#f0cbd7}
-    .bubble small{color:#987c87}
-    .bubble .text-btn{font-size:.76rem;padding:5px 3px}
-    .bubble img{box-shadow:0 3px 12px rgba(90,45,62,.08)}
-    .chat-form{align-items:center;padding:13px 16px;background:rgba(255,255,255,.97);gap:8px}
-    .chat-form input#chatInput{border-radius:999px;background:#fff8fa;padding:14px 18px;border-color:#f1dfe5}
-    .chat-form button[type="submit"]{border-radius:999px;padding:12px 20px;min-height:44px;box-shadow:0 5px 14px #d77e9838}
-    .chat-form .btn{border-radius:50%;width:44px;height:44px;padding:0;display:grid;place-items:center;margin:0;box-shadow:none}
-    #replyingToBar,#voiceRecordStatus,#chatImageStatus{padding-left:18px;padding-right:18px}
-    .chat-panel #replyingToBar{padding-top:9px;background:#fff9fb}
-    @media(max-width:800px){.chat-panel{height:calc(100dvh - 230px);min-height:560px}.chat-messages{padding:18px 14px}}
-    @media(max-width:520px){.chat-panel{height:calc(100dvh - 190px);min-height:500px;border-radius:17px}.chat-head{padding:12px 14px;min-height:68px}.chat-panel .filter-bar{padding:9px 10px}.chat-messages{padding:15px 10px}.bubble{max-width:calc(100% - 42px);font-size:.9rem;padding:11px 13px}.bubble-row{gap:7px;margin:13px 0}.message-avatar{width:25px;height:25px;flex-basis:25px}.chat-form{padding:10px;gap:6px}.chat-form input#chatInput{padding:12px 14px}.chat-form .btn{width:39px;height:39px}.chat-form button[type="submit"]{padding:10px 13px;min-height:40px;font-size:.82rem}}
-    @media(prefers-reduced-motion:reduce){.love-rain{display:none}.bubble-row{animation:none}.chat-messages{scroll-behavior:auto}}
-
   </style>
 </head>
 <body>
-  <div class="love-rain" id="loveRain" aria-hidden="true"></div>
   <section id="authScreen" class="auth-screen">
     <div class="auth-art">
       <div class="photo-slideshow" data-photo-slideshow="login" aria-label="Your favourite photos"><div class="photo-slide is-visible"><img alt="A favourite photo of you together"></div><div class="photo-slide"><img alt="A favourite portrait"></div></div>
@@ -225,7 +195,7 @@
         <section class="section" id="page-chat">
           <div class="section-head"><div><h2 class="serif">Our little chat 💬</h2><p>A private conversation, just between you two.</p></div></div>
           <div class="panel chat-panel">
-            <div class="chat-head"><div class="avatar">♡</div><div><strong>Our little conversation</strong><div class="tiny muted"><span class="online-dot"></span> Just you, me & a thousand little moments</div></div></div>
+            <div class="chat-head"><div class="avatar">♡</div><div><strong>Our conversation</strong><div class="tiny muted"><span class="online-dot"></span> Private space for two</div></div></div>
             <div class="filter-bar"><input class="field" id="chatSearch" placeholder="Search your conversation…" aria-label="Search messages"><select class="field filter-select" id="chatFilter" aria-label="Filter messages"><option value="all">All messages</option><option value="mine">My messages</option><option value="partner">Partner's messages</option><option value="photos">Photos</option><option value="pinned">Pinned messages</option><option value="starred">Starred messages</option><option value="voice">Voice notes</option><option value="text">Text only</option></select></div>
             <div id="chatMessages" class="chat-messages"><div class="muted tiny">Loading your conversation…</div></div>
             <div id="replyingToBar" class="tiny muted hidden">Replying to a message <button type="button" id="cancelReply" class="text-btn">Cancel</button></div>
@@ -533,7 +503,6 @@
       if(!rows.length){box.innerHTML='<div class="muted tiny" style="text-align:center;margin-top:25px">'+(term||filter!=="all"?"No messages match these filters.":"This is the beginning of your little conversation. Send the first hello. ♡")+'</div>';return;}
       rows.forEach(m=>{
         const mine=m.uid===currentUser.uid,row=document.createElement("div");row.className="bubble-row"+(mine?" mine":"");
-        const senderAvatar=document.createElement("span");senderAvatar.className="message-avatar";senderAvatar.textContent=mine?"♡":"♥";senderAvatar.setAttribute("aria-hidden","true");
         const bubble=document.createElement("div");bubble.className="bubble";if(m.isPinned){const pin=document.createElement("small");pin.textContent="📌 Pinned";bubble.append(pin);}
         if(m.replyText){const quote=document.createElement("div");quote.className="tiny muted";quote.textContent="↳ "+m.replyText;bubble.append(quote);}
         if(m.text){const content=document.createElement("div");content.textContent=m.text;bubble.append(content);}
@@ -543,7 +512,7 @@
         if(m.reactions){const reacts=document.createElement("div");reacts.className="tiny";reacts.textContent=Object.entries(m.reactions).map(([u,e])=>e).join(" ");bubble.append(reacts);}
         const date=m.createdAt?.toDate?m.createdAt.toDate():null,meta=document.createElement("small");meta.textContent=(mine?"You":(m.senderName||"My love"))+(date?" · "+date.toLocaleString([],{hour:"2-digit",minute:"2-digit",day:"numeric",month:"short"}):"")+(mine&&m.readBy?.[partnerUid()]?" · Seen":"");bubble.append(meta);
         const actions=document.createElement("div");actions.className="tiny";actions.style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px";
-        [["↩ Reply","reply"],["❤️","❤️"],["😂","😂"],["🥰","🥰"],[m.isPinned?"Unpin":"📌 Pin","pin"],[m.isStarred?"Unstar":"⭐ Star","star"],...(mine?[["✏️ Edit","edit"],["🗑 Delete","delete"]]:[])].forEach(([label,act])=>{const b=document.createElement("button");b.type="button";b.className="text-btn";b.textContent=label;b.addEventListener("click",async()=>{try{const ref=doc(db,"rooms","our-room","messages",m.id);if(act==="reply"){replyTarget={text:m.text||(m.audioUrl?"Voice note":"Photo")};$("replyingToBar").classList.remove("hidden");$("chatInput").focus();}else if(act==="pin"){await updateDoc(ref,{isPinned:!m.isPinned});}else if(act==="star"){await updateDoc(ref,{isStarred:!m.isStarred});}else if(act==="edit"){if(!m.text)return alert("Only text messages can be edited.");const next=prompt("Edit your message",m.text);if(next===null)return;if(!next.trim())return alert("A message cannot be empty.");await updateDoc(ref,{text:next.trim().slice(0,2000),editedAt:serverTimestamp()});}else if(act==="delete"){if(confirm("Delete this message for both of you?"))await deleteDoc(ref);}else{await updateDoc(ref,{["reactions."+currentUser.uid]:act});}}catch(e){alert("Couldn't update that message: "+e.message);}});actions.append(b);});bubble.append(actions);if(mine){row.append(bubble,senderAvatar);}else{row.append(senderAvatar,bubble);}box.append(row);
+        [["↩ Reply","reply"],["❤️","❤️"],["😂","😂"],["🥰","🥰"],[m.isPinned?"Unpin":"📌 Pin","pin"],[m.isStarred?"Unstar":"⭐ Star","star"],...(mine?[["✏️ Edit","edit"],["🗑 Delete","delete"]]:[])].forEach(([label,act])=>{const b=document.createElement("button");b.type="button";b.className="text-btn";b.textContent=label;b.addEventListener("click",async()=>{try{const ref=doc(db,"rooms","our-room","messages",m.id);if(act==="reply"){replyTarget={text:m.text||(m.audioUrl?"Voice note":"Photo")};$("replyingToBar").classList.remove("hidden");$("chatInput").focus();}else if(act==="pin"){await updateDoc(ref,{isPinned:!m.isPinned});}else if(act==="star"){await updateDoc(ref,{isStarred:!m.isStarred});}else if(act==="edit"){if(!m.text)return alert("Only text messages can be edited.");const next=prompt("Edit your message",m.text);if(next===null)return;if(!next.trim())return alert("A message cannot be empty.");await updateDoc(ref,{text:next.trim().slice(0,2000),editedAt:serverTimestamp()});}else if(act==="delete"){if(confirm("Delete this message for both of you?"))await deleteDoc(ref);}else{await updateDoc(ref,{["reactions."+currentUser.uid]:act});}}catch(e){alert("Couldn't update that message: "+e.message);}});actions.append(b);});bubble.append(actions);row.append(bubble);box.append(row);
       });box.scrollTop=box.scrollHeight;
     }
     $("chatSearch")?.addEventListener("input",renderChatMessages);
@@ -984,7 +953,7 @@
       if(callFilterStream){callFilterStream.getTracks().forEach(t=>t.stop());callFilterStream=null;}
       if(callFilterVideo){callFilterVideo.pause();callFilterVideo.srcObject=null;callFilterVideo.remove();callFilterVideo=null;}
       if(localCallStream){localCallStream.getTracks().forEach(t=>t.stop());localCallStream=null;}
-      $("localCallVideo").srcObject=null;$("remoteCallVideo").srcObject=null;
+      $("localCallVideo").srcObject=null;$("remoteCallVideo").srcObject=null;setCallVideoFocus("remote");
       $("activeCallPanel").classList.add("hidden");$("activeCallPanel").classList.remove("call-active");document.body.classList.remove("olw-call-open");$("incomingCallBox").classList.add("hidden");
       if(callTimer){clearInterval(callTimer);callTimer=null;}
       activeCallId=null;activeCallType=null;pendingIncomingCallId=null;microphoneMuted=false;cameraDisabled=false;pendingIceCandidates=[];
@@ -1100,6 +1069,17 @@
     }
     $("startVoiceCall").addEventListener("click",()=>startCall("voice"));
     $("startVideoCall").addEventListener("click",()=>startCall("video"));
+    // WhatsApp-style camera focus: tap either video to make it the large view.
+    const callVideoGrid = document.querySelector(".call-video-grid");
+    function setCallVideoFocus(focus){
+      if(!callVideoGrid)return;
+      callVideoGrid.classList.toggle("focus-local",focus==="local");
+      $("localCallVideo").setAttribute("aria-label",focus==="local"?"Your camera, main view. Tap to switch view":"Your camera, floating preview. Tap to make it the main view");
+      $("remoteCallVideo").setAttribute("aria-label",focus==="remote"?"Partner camera, main view. Tap to switch view":"Partner camera, floating preview. Tap to make it the main view");
+    }
+    $("localCallVideo").addEventListener("click",()=>setCallVideoFocus("local"));
+    $("remoteCallVideo").addEventListener("click",()=>setCallVideoFocus("remote"));
+    setCallVideoFocus("remote");
     $("acceptCallButton").addEventListener("click",acceptIncomingCall);
     $("rejectCallButton").addEventListener("click",rejectIncomingCall);
     $("endCallButton").addEventListener("click",endCurrentCall);
@@ -1360,24 +1340,5 @@
 })();
 </script>
 <script>document.documentElement.classList.add("olw-enhanced");</script>
-
-<script>
-(() => {
-  const layer = document.getElementById('loveRain');
-  if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const symbols = ['🌸','🌷','💗','♡','🌺','💕','✿'];
-  for (let i = 0; i < 17; i++) {
-    const petal = document.createElement('span');
-    petal.textContent = symbols[i % symbols.length];
-    petal.style.setProperty('--x', (Math.random() * 100) + 'vw');
-    petal.style.setProperty('--size', (13 + Math.random() * 13) + 'px');
-    petal.style.setProperty('--duration', (13 + Math.random() * 13) + 's');
-    petal.style.setProperty('--delay', (-Math.random() * 25) + 's');
-    petal.style.setProperty('--drift', ((Math.random() - .5) * 150) + 'px');
-    layer.appendChild(petal);
-  }
-})();
-</script>
-
 </body>
 </html>
